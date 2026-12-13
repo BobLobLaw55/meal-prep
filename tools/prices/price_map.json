@@ -42,7 +42,7 @@
 "q": "93% lean ground turkey",
 "need": [
 "ground turkey",
-"93"
+"93|99|breast"
 ],
 "no": [
 "organic",
@@ -223,7 +223,8 @@
 "whites",
 "pasture",
 "organic",
-"hard"
+"hard",
+"yogurt"
 ],
 "unit": "each",
 "g": 50,
@@ -734,7 +735,9 @@
 "mustard",
 "ham",
 "bbq",
-"nut"
+"nut",
+"cereal",
+"bunches"
 ],
 "unit": "tbsp",
 "g": 21,
@@ -849,7 +852,9 @@
 "no": [
 "sliced",
 "jar",
-"chips"
+"chips",
+"bacon",
+"wrapped"
 ],
 "unit": "each",
 "g": 15,

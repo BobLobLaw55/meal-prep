@@ -154,8 +154,9 @@
       try {
         const q = it.q.replace(/\b\d+(\.\d+)?%?\s*(oz|lb|count|ct)?\b/gi, "").replace(/\b(half gallon|gallon|can|bag|loaf|boneless|skinless|lean|low sodium|uncooked|old fashioned|pure|toasted|sliced white|fresh|large)\b/gi, "").replace(/\s+/g, " ").trim();
         const j = await (await fetch(`/flipp/items/search?locale=en-us&postal_code=${M.postal}&q=${encodeURIComponent(q)}`)).json();
-        const FLIPP_NO = ["pizza", "boyardee", "condensada", "casera", "picante", " para ", "barbacoa", "cerveza", "beer", "meatballs", "ready rice", "soup", "chips", "frozen meal", "kit", "party bowl", "queso"];
-        const need = it.need.map((w) => w.split("|").map((a) => a.replace(/\d+%?/g, "").trim()).filter(Boolean).join("|")).filter(Boolean);
+        const FLIPP_NO = ["pizza", "boyardee", "condensada", "casera", "picante", " para ", "barbacoa", "cerveza", "beer", "meatballs", "ready rice", "soup", "chips", "frozen meal", "kit", "party bowl", "queso", "cereal", "bunches", "chub", "73%", "80%", "80/20"];
+        // Ads rarely print the lean %, so a numeric requirement like "93|96" becomes "the ad has to say lean (or the number)".
+        const need = it.need.map((w) => { const alts = w.split("|"), words = alts.map((a) => a.replace(/\d+%?/g, "").trim()).filter(Boolean); return words.length ? words.join("|") : ["lean", ...alts].join("|"); });
         const seen = new Set();
         const deals = (j.items || []).filter((x) => STORES[x.merchant_name] && matches({ need, no: it.no.concat(FLIPP_NO) }, x.name)).map((x) => {
           const post = lc(x.post_price_text), pre = x.pre_price_text || "";
