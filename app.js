@@ -11,7 +11,7 @@ const PROTEIN_LABEL = Object.fromEntries(PROTEINS);
 const MEAL_LABEL = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
 const AISLES = ["Meat", "Produce", "Dairy & Eggs", "Bakery", "Frozen", "Pantry", "Condiments", "Spices & Seasonings"];
 const HANDY = [["quick", "30 min or less"], ["freezer", "Freezer-friendly"], ["Slow cooker", "Slow cooker"], ["Air fryer", "Air fryer"],
-  ["Sheet pan", "Sheet pan"], ["One pot", "One pot"], ["Wrap", "Wraps"], ["Sandwich", "Sandwiches"], ["Pasta", "Pasta"], ["Bowl", "Bowls"], ["No reheat", "No reheating"]];
+  ["Sheet pan", "Sheet pan"], ["One pot", "One pot"], ["Wrap", "Wraps"], ["Sandwich", "Sandwiches"], ["Pasta", "Pasta"], ["Bowl", "Bowls"], ["No reheat", "No reheating"], ["Yours", "Our own recipes"]];
 
 let DATA = null, R = {}, S = null, PRICES = null;
 const STORE_NAMES = { walmart: "Walmart", aldi: "Aldi", publix: "Publix", winndixie: "Winn-Dixie" };
@@ -24,12 +24,14 @@ function defaultState() {
   for (const [k, v] of Object.entries(DATA.ingredients)) if (v.pantry) pantry[k] = v.pantry;
   for (const [k, v] of Object.entries(DATA.stock)) stock[k] = v.lb;
   return { settings: { nameA: "Tyler", nameB: "Alisha", targetA: 180, targetB: 100, nights: [0, 1, 2, 3, 4] },
-    ratings: {}, notes: {}, removed: [], pantry, stock, plan: null, history: [], checked: {} };
+    ratings: {}, notes: {}, removed: [], pantry, stock, plan: null, history: [], checked: {}, fridge: [], custom: {} };
 }
 function load() {
   let s = null;
   try { const raw = localStorage.getItem(KEY); if (raw) s = Object.assign(defaultState(), JSON.parse(raw)); } catch (e) {}
   s = s || defaultState();
+  s.custom = s.custom || {};
+  for (const r of Object.values(s.custom)) registerRecipe(r); // your own recipes join the library
   if (s.settings.nameB === "Wife") s.settings.nameB = "Alisha";
   for (const [k, v] of Object.entries(DATA.ingredients)) if (v.pantry && !(k in s.pantry) && !s.pantrySeen?.includes(k)) s.pantry[k] = v.pantry;
   s.pantrySeen = Object.keys(DATA.ingredients);
@@ -37,7 +39,9 @@ function load() {
     const p = s.plan;
     s.plan = { created: p.created || new Date().toISOString(), ids: [...(p.breakfasts || []), ...(p.lunches || []), ...Object.values(p.dinners || {})], done: [] };
   }
-  if (s.plan) { s.plan.ids = [...new Set(s.plan.ids.filter((id) => R[id]))]; s.plan.done = (s.plan.done || []).filter((id) => s.plan.ids.includes(id)); }
+  if (s.plan) { s.plan.ids = [...new Set(s.plan.ids.filter((id) => R[id]))]; s.plan.done = (s.plan.done || []).filter((id) => s.plan.ids.includes(id)); s.plan.mult = s.plan.mult || {}; }
+  s.settings.alerts = Object.assign({ ...ALERT_DEFAULTS }, s.settings.alerts);
+  s.fridge = (s.fridge || []).filter((f) => R[f.id]);
   return s;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Couldn't save on this device"); } }
@@ -158,6 +162,7 @@ function viewRecipes() {
       </div>
       <p class="ask-read" id="askRead" aria-live="polite"></p>
     </form>
+    <button class="btn ghost add-own" type="button" data-addown>${ICON_PLUS}Add a recipe from TikTok, Instagram, or your own</button>
     <details class="more-filters" ${ui.open ? "open" : ""}><summary>Browse with filters</summary>
     <div class="filters">
       <div class="fgroup"><span class="flabel" id="lMeal">Meal</span><div class="chips" role="group" aria-labelledby="lMeal">
@@ -341,7 +346,7 @@ function openRecipe(id) {
         <button id="addPhoto">${own ? "Replace our photo" : "Add our photo"}</button>
         ${own ? `<button id="delPhoto">Use stock photo</button>` : ""}
       </div>
-      ${own ? "" : `<span class="photo-credit">Sample photo, Unsplash</span>`}
+      ${own || r.custom ? "" : `<span class="photo-credit">Sample photo, Unsplash</span>`}
     </div>
     <div class="sheet-inner">
       <div class="d-kicker"><span class="dot ${r.protein}" aria-hidden="true"></span>${PROTEIN_LABEL[r.protein]}, ${MEAL_LABEL[r.meal].toLowerCase()}, ${esc(r.cuisine)}</div>
@@ -364,7 +369,7 @@ function openRecipe(id) {
       <p class="d-blurb">${fillNames(r.blurb)}</p>
       <div class="facts">
         <span class="fact">${cookTime(r)}</span>
-        <span class="fact">Makes ${r.servings} servings: ${r.meal === "breakfast" ? "4 mornings each" : r.meal === "lunch" ? "2 lunches each" : "dinner tonight + lunch tomorrow"}</span>
+        <span class="fact">Makes ${r.servings} servings: ${r.custom ? `about ${r.mealsEach} meal${r.mealsEach === 1 ? "" : "s"} each` : r.meal === "breakfast" ? "4 mornings each" : r.meal === "lunch" ? "2 lunches each" : "dinner tonight + lunch tomorrow"}</span>
         <span class="fact">About $${Math.round(r.cost)} a batch</span>
         <span class="fact">${r.equipment.map(esc).join(", ")}</span>
         ${r.freezer ? `<span class="fact">Freezes well</span>` : ""}
@@ -399,7 +404,9 @@ function openRecipe(id) {
         <button class="btn ghost" id="shareR">Share recipe</button>
         <button class="btn ${removed ? "ghost" : "danger"}" id="removeR">${removed ? "Put back in rotation" : "Remove from rotation"}</button>
       </div>
-      <p class="source">Inspired by <a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.name)}</a>. This version is rewritten for your servings, pantry, and spice rack. Macros are estimates from the ingredients.</p>
+      ${r.custom ? `<p class="source">${r.source.url ? `Saved from <a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.name)}</a>. ` : ""}One of your own recipes. Macros are estimates from the ingredients the app recognized.</p>
+      <div class="btn-row"><button class="btn ghost" id="editR">Edit recipe</button><button class="btn danger" id="delR">Delete recipe</button></div>` :
+      `<p class="source">Inspired by <a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.name)}</a>. This version is rewritten for your servings, pantry, and spice rack. Macros are estimates from the ingredients.</p>`}
     </div>`;
   showSheet();
   if (location.hash !== "#r/" + id) history.replaceState(null, "", "#r/" + id);
@@ -422,6 +429,7 @@ function openRecipe(id) {
     else { S.removed.push(id); toast("Removed. Bring it back anytime in Settings (top right)."); }
     save(); closeSheet(); refreshCurrent();
   });
+  if (r.custom) bindCustomSheet(r);
   $("#addWeek").addEventListener("click", (e) => { const on = toggleWeek(r); e.currentTarget.textContent = on ? "Take off this week" : "Add to this week"; e.currentTarget.classList.toggle("ghost", on); refreshCurrent(); });
   $("#addPhoto").addEventListener("click", () => {
     const inp = $("#photoInput"); inp.value = "";
@@ -462,7 +470,9 @@ const MEALS_PER = { breakfast: 4, lunch: 2, dinner: 2 }; // meals each person ge
 const MEAL_PLURAL = { breakfast: "Breakfasts", lunch: "Lunches", dinner: "Dinners" };
 const MEAL_SUB = { breakfast: "Each batch covers 4 mornings for both of you.", lunch: "Each batch covers 2 lunches each.", dinner: "Each one is dinner plus a leftover lunch the next day." };
 const FULL_WEEK = { dinner: 5, breakfast: 2, lunch: 1 };
-function emptyPlan() { return { created: new Date().toISOString(), ids: [], done: [] }; }
+function emptyPlan() { return { created: new Date().toISOString(), ids: [], done: [], mult: {} }; }
+const mult = (id) => (S.plan && S.plan.mult && S.plan.mult[id]) || 1;
+const mealsOf = (r) => (r.mealsEach ?? MEALS_PER[r.meal]) * mult(r.id); // meals each person gets from this week's batch(es)
 const lineup = () => (S.plan ? S.plan.ids.map((id) => R[id]).filter(Boolean) : []);
 const onWeek = (id) => !!S.plan && S.plan.ids.includes(id);
 const isDone = (id) => !!S.plan && S.plan.done.includes(id);
@@ -476,7 +486,7 @@ function addToWeek(r, quiet = false) {
 }
 function removeFromWeek(id) {
   if (!S.plan) return;
-  S.plan.ids = S.plan.ids.filter((x) => x !== id); S.plan.done = S.plan.done.filter((x) => x !== id);
+  S.plan.ids = S.plan.ids.filter((x) => x !== id); S.plan.done = S.plan.done.filter((x) => x !== id); delete S.plan.mult[id];
   save(); updateBadge();
 }
 function toggleWeek(r) { if (onWeek(r.id)) { removeFromWeek(r.id); toast("Taken off this week"); return false; } return addToWeek(r); }
@@ -522,18 +532,18 @@ function fillWeek() {
 }
 function swapOut(id) {
   const n = suggest(R[id].meal, [id]); if (!n) return toast("Nothing else to swap in");
-  S.plan.ids[S.plan.ids.indexOf(id)] = n.id; S.plan.done = S.plan.done.filter((x) => x !== id);
+  S.plan.ids[S.plan.ids.indexOf(id)] = n.id; S.plan.done = S.plan.done.filter((x) => x !== id); delete S.plan.mult[id];
   save(); toast(`Swapped in ${n.title}`);
 }
 
 function weekSummary() {
   const L = lineup(), of = (m) => L.filter((r) => r.meal === m);
   const b = of("breakfast"), mains = [...of("lunch"), ...of("dinner")];
-  const avgMeal = (rs, w, k) => { const n = rs.reduce((a, r) => a + MEALS_PER[r.meal], 0); return n ? rs.reduce((a, r) => a + r["macros" + w][k] * MEALS_PER[r.meal], 0) / n : 0; };
+  const avgMeal = (rs, w, k) => { const n = rs.reduce((a, r) => a + mealsOf(r), 0); return n ? rs.reduce((a, r) => a + r["macros" + w][k] * mealsOf(r), 0) / n : 0; };
   const day = (w, k) => Math.round(avgMeal(b, w, k) + 2 * avgMeal(mains, w, k));
   return {
-    mornings: b.length * MEALS_PER.breakfast,
-    mains: mains.reduce((a, r) => a + MEALS_PER[r.meal], 0),
+    mornings: b.reduce((a, r) => a + mealsOf(r), 0),
+    mains: mains.reduce((a, r) => a + mealsOf(r), 0),
     A: { p: day("A", "p"), kcal: day("A", "kcal") }, B: { p: day("B", "p"), kcal: day("B", "kcal") },
     complete: b.length && mains.length,
   };
@@ -553,14 +563,15 @@ const ICON_CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5
 const ICON_X = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 const ICON_PLUS = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 function weekRow(r) {
-  const done = isDone(r.id);
+  const done = isDone(r.id), x2 = mult(r.id) === 2;
   return `<div class="batch ${done ? "is-done" : ""}">
     ${photoHTML(r)}
     <div><button class="linkish batch-name" data-open="${r.id}"><i class="dot ${r.protein}" aria-hidden="true"></i> ${esc(r.title)}</button>
-      <span class="batch-label">${r.macrosA.p}g protein for ${esc(nameA())}, ${r.macrosB.p}g for ${esc(nameB())} · ${fmtTime(r.total)}</span>
+      <span class="batch-label">${r.macrosA.p}g protein for ${esc(nameA())}, ${r.macrosB.p}g for ${esc(nameB())} · ${fmtTime(r.total)}${x2 ? ` · <b>double batch, ${mealsOf(r)} ${r.meal === "breakfast" ? "mornings" : "meals"} each</b>` : ""}</span>
     </div>
     <div class="slot-actions">
       <button class="tool" data-done="${r.id}" aria-pressed="${done}" aria-label="${done ? "Made. Tap to undo" : "Mark as made"}: ${esc(r.title)}">${ICON_CHECK}${done ? "Made" : "Made it"}</button>
+      <button class="tool" data-mult="${r.id}" aria-pressed="${x2}" aria-label="Double batch of ${esc(r.title)}">×2</button>
       <button class="tool" data-swap="${r.id}" aria-label="Swap ${esc(r.title)} for another ${r.meal}">${ICON_SWAP}Swap</button>
       <button class="tool" data-remove="${r.id}" aria-label="Take ${esc(r.title)} off this week">${ICON_X}Remove</button>
     </div>
@@ -572,10 +583,12 @@ function viewWeek() {
     view().innerHTML = `
       <h1 class="hello">This week</h1>
       <p class="lede">Add whatever you want to make this week. There are no days to fill in, so cook them in any order. The shopping list builds itself from what's here.</p>
+      ${fridgeHTML()}
       <div class="btn-row"><button class="btn" id="fill">Suggest a week for me</button><a class="btn ghost" href="#recipes">Browse recipes</a></div>
       <p class="lede small">Suggestions lean toward your top-rated recipes and the meat already in your freezer, and skip what you made the last two weeks. You can remove or swap anything after.</p>
       ${["breakfast", "lunch", "dinner"].map((m) => `<div class="btn-row"><button class="btn small ghost" data-pickmeal="${m}">${ICON_PLUS}Pick ${m === "breakfast" ? "a breakfast" : "a " + m}</button></div>`).join("")}`;
     $("#fill").addEventListener("click", () => { fillWeek(); viewWeek(); toast("Here's a starting point"); });
+    bindFridge(viewWeek);
     view().querySelectorAll("[data-pickmeal]").forEach((b) => b.addEventListener("click", () => openPicker(b.dataset.pickmeal)));
     return;
   }
@@ -584,6 +597,7 @@ function viewWeek() {
   view().innerHTML = `
     <h1 class="hello">This week</h1>
     <p class="lede">${L.length} recipe${L.length === 1 ? "" : "s"}${doneN ? `, ${doneN} made so far` : ""}. Cook them in any order.</p>
+    ${fridgeHTML()}
 
     <section class="panel">
       <h4>How far this gets you</h4>
@@ -623,8 +637,14 @@ function viewWeek() {
     const id = b.dataset.remove; removeFromWeek(id); viewWeek();
     toast("Taken off this week");
   }));
+  view().querySelectorAll("[data-mult]").forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.mult; if (mult(id) === 2) delete S.plan.mult[id]; else S.plan.mult[id] = 2;
+    save(); viewWeek(); toast(mult(id) === 2 ? "Double batch. The shopping list doubles too." : "Back to a single batch");
+  }));
+  bindFridge(viewWeek);
   view().querySelectorAll("[data-done]").forEach((b) => b.addEventListener("click", () => {
     const id = b.dataset.done; S.plan.done = isDone(id) ? S.plan.done.filter((x) => x !== id) : [...S.plan.done, id];
+    if (isDone(id)) fridgeAdd(R[id], mult(id)); else fridgeUndo(id);
     save(); viewWeek(); toast(isDone(id) ? "Nice. It's off the shopping list now." : "Back on the shopping list");
   }));
 }
@@ -659,7 +679,7 @@ function openPicker(meal) {
 function cookedThisWeek() {
   if (!S.plan) return;
   const ids = lineup().map((r) => r.id), used = {};
-  ids.forEach((id) => { for (const [g, lb] of Object.entries(meatNeeds(R[id]))) used[g] = (used[g] || 0) + lb; });
+  ids.forEach((id) => { for (const [g, lb] of Object.entries(meatNeeds(R[id]))) used[g] = (used[g] || 0) + lb * mult(id); });
   const take = {}; for (const [g, lb] of Object.entries(used)) take[g] = Math.min(lb, S.stock[g] || 0);
   const summary = Object.entries(take).filter(([, lb]) => lb > 0).map(([g, lb]) => `${fmtQty(lb, "lb")} ${DATA.stock[g].name.toLowerCase()}`).join(", ");
   if (!confirm(`Wrap up this week and clear the list?${summary ? `\n\nThis takes ${summary} off the freezer count.` : ""}\n\nNext week's suggestions will avoid repeating these.`)) return;
@@ -668,12 +688,61 @@ function cookedThisWeek() {
   S.plan = null; S.checked = {}; save(); updateBadge(); toast("Nice work. Freezer count updated."); viewWeek();
 }
 
+/* ---------------- Leftovers: what's cooked and when to eat it ---------------- */
+const pad2 = (n) => String(n).padStart(2, "0");
+const isoDay = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+function addDays(iso, n) { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return isoDay(d); }
+const daysUntil = (iso) => Math.round((new Date(iso + "T12:00:00") - new Date(isoDay() + "T12:00:00")) / 864e5);
+const fmtDay = (iso) => new Date(iso + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+function fridgeDays(r) { const m = /fridge\D{0,12}?(\d+)/i.exec(r.storage || ""); return m ? +m[1] : 4; }
+function freezerDays(r) { const m = /(\d+)\s*months?/i.exec(r.storage || ""); return m ? +m[1] * 30 : /freez/i.test(r.storage || "") || r.freezer ? 60 : 30; }
+function fridgeAdd(r, x = 1) { const t = isoDay(); S.fridge.push({ id: r.id, made: t, by: addDays(t, fridgeDays(r)), frozen: false, x }); }
+function fridgeUndo(id) { for (let i = S.fridge.length - 1; i >= 0; i--) if (S.fridge[i].id === id && !S.fridge[i].frozen) { S.fridge.splice(i, 1); return; } }
+function fridgeHTML() {
+  if (!S.fridge.length) return "";
+  const rows = S.fridge.map((f, i) => ({ f, i, r: R[f.id], left: daysUntil(f.by) })).sort((a, b) => a.left - b.left);
+  const when = ({ f, left }) => f.frozen ? `Frozen. Good until ${fmtDay(f.by)}` : left < 0 ? "Past its fridge window. Toss it." : left === 0 ? "Eat today, or freeze it now" : left === 1 ? "Eat by tomorrow" : `Eat by ${fmtDay(f.by)}`;
+  return `<section class="panel fridge">
+    <h4>In the fridge and freezer</h4>
+    <p class="sub">What you've cooked and how long it keeps, from each recipe's storage notes</p>
+    ${rows.map((x) => `<div class="fr-row ${!x.f.frozen && x.left <= 0 ? "late" : !x.f.frozen && x.left <= 1 ? "soon" : ""}">
+      <div><button class="linkish" data-open="${x.r.id}">${esc(x.r.title)}</button>${x.f.x === 2 ? " (double)" : ""}<span class="fr-when">${when(x)}</span><span class="fr-made">Made ${fmtDay(x.f.made)}</span></div>
+      <div class="fr-act">${x.f.frozen ? "" : `<button class="tool" data-fz="${x.i}">Froze it</button>`}<button class="tool" data-gone="${x.i}">All gone</button></div>
+    </div>`).join("")}
+  </section>`;
+}
+function bindFridge(again) {
+  view().querySelectorAll("[data-fz]").forEach((b) => b.addEventListener("click", () => { const f = S.fridge[+b.dataset.fz]; f.frozen = true; f.by = addDays(isoDay(), freezerDays(R[f.id])); save(); again(); toast(`Good in the freezer until ${fmtDay(f.by)}`); }));
+  view().querySelectorAll("[data-gone]").forEach((b) => b.addEventListener("click", () => { S.fridge.splice(+b.dataset.gone, 1); save(); again(); toast("Cleared"); }));
+  view().querySelectorAll(".fridge [data-open]").forEach((el) => el.addEventListener("click", () => openRecipe(el.dataset.open)));
+}
+
+/* ---------------- Stock-up alerts: freezer meat under your target price ---------------- */
+const ALERT_DEFAULTS = { groundbeef: 4, breast: 2, thigh: 2.5, turkey: 4 };
+const ALERT_KEYS = { groundbeef: ["beef93", "beef90"], breast: ["breast"], thigh: ["thigh"], turkey: ["turkey"] };
+function stockAlerts() {
+  if (!PRICES) return [];
+  const out = [];
+  for (const [g, keys] of Object.entries(ALERT_KEYS)) {
+    const target = S.settings.alerts[g]; if (!target) continue;
+    let best = null;
+    for (const k of keys) for (const o of storeOptions(k)) if (o.u <= target && (!best || o.u < best.u)) best = { ...o, k };
+    if (best) out.push({ g, target, ...best });
+  }
+  return out;
+}
+function alertsHTML(here = false) {
+  const A = stockAlerts(); if (!A.length) return "";
+  return `<div class="store-plan alerts"><p class="sp-title">Stock-up prices this week</p><ul>${A.map((a) => `<li><b>${STORE_NAMES[a.s]}</b>: ${esc(DATA.ingredients[a.k].name)} at <b>$${a.u.toFixed(2)}/lb</b>${a.sale ? ` <span class="sale">sale</span>` : ""}, under your $${a.target.toFixed(2)} target${a.t ? ` <span class="deal-t">(${esc(a.t)})</span>` : ""}</li>`).join("")}</ul>
+    <p class="sp-note">${here ? "Set your target prices under each meat below." : "Change the target prices in Pantry."}</p></div>`;
+}
+
 /* ---------------- Shopping list ---------------- */
 const shopRecipes = () => lineup().filter((r) => !isDone(r.id));
 function buildList() {
   const stockLeft = { ...S.stock };
   const items = {};
-  shopRecipes().forEach((r) => r.ingredients.forEach((i) => { const it = items[i.k] || (items[i.k] = { k: i.k, q: 0, from: new Set() }); it.q += i.q; it.from.add(r.title); }));
+  shopRecipes().forEach((r) => r.ingredients.forEach((i) => { const it = items[i.k] || (items[i.k] = { k: i.k, q: 0, from: new Set() }); it.q += i.q * mult(r.id); it.from.add(r.title); }));
   const buy = [], check = [], have = [], freezer = [];
   for (const it of Object.values(items)) {
     const d = DATA.ingredients[it.k];
@@ -766,6 +835,7 @@ function viewList() {
     <h1 class="hello">Shopping list</h1>
     <p class="lede">For the ${left} recipe${left === 1 ? "" : "s"} you haven't made yet this week${madeN ? `. ${madeN} already made ${madeN === 1 ? "is" : "are"} left off` : ""}.</p>
     <div class="totals"><span>Estimated spend for what's left to buy</span><b>$${Math.round(cost)}</b></div>
+    ${alertsHTML()}
     ${PRICES ? planHTML([...L.buy, ...L.check]) : ""}
     ${PRICES ? `<div class="seg seg-sm" role="group" aria-label="Group the list by"><button data-group="aisle" aria-pressed="${ui.group === "aisle"}">By aisle</button><button data-group="store" aria-pressed="${ui.group === "store"}">By cheapest store</button></div>` : ""}
     <div class="btn-row"><button class="btn small ghost" id="copyList">Copy as text</button><button class="btn small ghost" id="clearChecks">Uncheck all</button></div>
@@ -795,12 +865,14 @@ function viewPantry() {
     <h1 class="hello">Pantry and freezer</h1>
     <p class="lede">Freezer meat gets used before the list tells you to buy more. Mark staples as stocked and they drop off the shopping list.</p>
     <h3>In the freezer</h3>
+    <div id="alertBox">${alertsHTML(true)}</div>
     <div class="stock-grid">
       ${Object.entries(DATA.stock).map(([g, s]) => `<div class="stock"><div class="stock-name">${esc(s.name)} (lb)</div><div class="stock-ctl">
         <button data-step="${g}" data-d="-1" aria-label="Less ${esc(s.name)}">−</button>
         <label class="sr-only" for="st-${g}">${esc(s.name)} in pounds</label>
         <input id="st-${g}" data-stock="${g}" type="number" inputmode="decimal" min="0" step="0.5" value="${S.stock[g] ?? 0}">
-        <button data-step="${g}" data-d="1" aria-label="More ${esc(s.name)}">+</button></div></div>`).join("")}
+        <button data-step="${g}" data-d="1" aria-label="More ${esc(s.name)}">+</button></div>
+        ${ALERT_KEYS[g] ? `<label class="stock-alert">Alert under $<input data-alert="${g}" type="number" inputmode="decimal" min="0" step="0.25" value="${S.settings.alerts[g] || ""}" aria-label="Alert price for ${esc(s.name)}, per pound">/lb</label>` : ""}</div>`).join("")}
     </div>
     <h3>Staples</h3>
     <input id="pq" class="search" type="search" placeholder="Find an ingredient" autocomplete="off">
@@ -811,6 +883,7 @@ function viewPantry() {
         <span class="tri" role="group" aria-label="${esc(n)}">${["have", "check", "buy"].map((v) => `<button data-p="${k}" data-v="${v}" aria-pressed="${st === v}">${{ have: "Stocked", check: "Usually", buy: "Buy" }[v]}</button>`).join("")}</span></div>`;
     }).join("") + `</div>`).join("")}</div>`;
   view().querySelectorAll("[data-stock]").forEach((i) => i.addEventListener("change", () => { S.stock[i.dataset.stock] = Math.max(0, parseFloat(i.value) || 0); save(); }));
+  view().querySelectorAll("[data-alert]").forEach((i) => i.addEventListener("change", () => { S.settings.alerts[i.dataset.alert] = Math.max(0, parseFloat(i.value) || 0); save(); $("#alertBox").innerHTML = alertsHTML(true); toast("Alert price saved"); }));
   view().querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => { const g = b.dataset.step; S.stock[g] = Math.max(0, (S.stock[g] || 0) + +b.dataset.d); save(); $(`#st-${g}`).value = S.stock[g]; }));
   view().querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => {
     const k = b.dataset.p, v = b.dataset.v; S.pantry[k] = v; save();
@@ -861,6 +934,12 @@ function viewMore() {
       <p class="sub">Friends get every recipe, with their own blank ratings and pantry. "Send our data" makes a one-time link that copies ratings, notes, pantry, freezer counts, and this week's recipes to another phone, like ${esc(nameB())}'s. Your own recipe photos stay on the phone that took them.</p>
     </section>
     <section class="panel">
+      <h4>Your own recipes</h4>
+      <p class="sub">Save recipes from TikTok, Instagram, or anywhere. In the TikTok or Instagram app, tap Share, then Copy link. Then in Recipes, tap "Add a recipe", paste the link, and paste the caption or add screenshots of it. Screenshots are read right on this phone. They travel to ${esc(nameB())}'s phone with "Send our data".</p>
+      ${Object.values(S.custom).length ? Object.values(S.custom).map((r) => `<div class="pantry-row"><button class="linkish" data-openown="${r.id}">${esc(r.title)}</button><span class="small">${esc(r.source.name)}</span></div>`).join("") : ""}
+      <div class="btn-row"><button class="btn small" type="button" data-addown>${ICON_PLUS}Add a recipe</button></div>
+    </section>
+    <section class="panel">
       <h4>Removed recipes</h4>
       ${removed.length ? removed.map((r) => `<div class="pantry-row"><span>${esc(r.title)}</span><button class="btn small ghost" data-restore="${r.id}">Put back</button></div>`).join("") : `<p class="sub">Nothing removed. If a recipe isn't your thing, open it and tap "Remove from rotation."</p>`}
     </section>
@@ -872,11 +951,12 @@ function viewMore() {
   view().querySelectorAll("[data-set]").forEach((i) => i.addEventListener("change", () => { const k = i.dataset.set; S.settings[k] = k.startsWith("target") ? Math.max(1, parseInt(i.value) || 1) : i.value.trim(); save(); toast("Saved"); }));
   view().querySelectorAll("[data-restore]").forEach((b) => b.addEventListener("click", () => { S.removed = S.removed.filter((x) => x !== b.dataset.restore); save(); viewMore(); toast("Back in rotation"); }));
   $("#shareApp2").addEventListener("click", shareApp);
+  view().querySelectorAll("[data-openown]").forEach((b) => b.addEventListener("click", () => openRecipe(b.dataset.openown)));
   $("#syncOut").addEventListener("click", () => {
     const b64 = btoa(unescape(encodeURIComponent(JSON.stringify({ ...S, checked: {} }))));
     share("Prep Counter data", appURL() + "#sync=" + encodeURIComponent(b64), "Link copied. Open it on the other phone.");
   });
-  $("#reset").addEventListener("click", () => { if (confirm("Erase ratings, notes, pantry, freezer counts, and the plan on this phone?")) { localStorage.removeItem(KEY); S = defaultState(); viewMore(); toast("Reset"); } });
+  $("#reset").addEventListener("click", () => { if (confirm("Erase ratings, notes, pantry, freezer counts, and the plan on this phone?")) { localStorage.removeItem(KEY); Object.keys(S.custom || {}).forEach(unregisterRecipe); S = defaultState(); updateBadge(); viewMore(); toast("Reset"); } });
 }
 function importFromLink(enc) {
   try {
@@ -912,5 +992,6 @@ async function boot() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
   window.addEventListener("hashchange", route);
   route();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {}); // works in the store with no signal
 }
 boot();

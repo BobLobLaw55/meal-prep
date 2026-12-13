@@ -10,6 +10,11 @@ Live site: https://bobloblaw55.github.io/meal-prep/
 - Every recipe lists a bigger and a smaller portion with estimated macros, so both protein goals are visible at a glance.
 - **This week** is a plain list of recipes with no days attached. Add or remove them from any recipe card (the + button), the recipe page, or the pickers on This week. "Suggest one" and "Fill out the week" lean toward top-rated recipes and meat already in the freezer, and avoid repeats from the last two weeks. Mark a recipe "Made it" once it's cooked.
 - **Shopping** covers every recipe on This week that isn't made yet, pulls meat from the freezer first, hides stocked pantry staples, and estimates the spend.
+- **Double batches**: "×2" on any recipe in This week doubles its meals and its shopping list.
+- **Leftovers**: "Made it" adds the recipe to In the fridge and freezer, with an eat-by date from its storage notes. "Froze it" extends that to the freezer date.
+- **Stock-up alerts**: set a target price per pound for each freezer meat in Pantry. When the weekly prices beat it, Pantry and Shopping say where.
+- **Your own recipes**: Recipes, then "Add a recipe". Paste a TikTok or Instagram link (saved as the source), then paste the caption or add screenshots. Screenshots are read on the phone with Tesseract.js. Ingredients are matched to the app's list for macros and shopping, and you can fix any match. Saved per phone and copied with "Send our data". Code: `own.js`.
+- **Offline**: `sw.js` caches the app and data, so the list works in the store with no signal.
 - Navigation is a bottom tab bar: Recipes, This week (badge shows how many recipes), Shopping, Pantry, Settings.
 - Ratings, notes, pantry, freezer counts, and the plan are saved on each phone. Use **More → Send my data to another phone** to sync.
 
