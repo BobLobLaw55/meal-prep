@@ -1,6 +1,6 @@
 # Prep Counter
 
-High-protein meal prep for two: 52 recipes (12 breakfasts, 9 lunches, 31 dinners) built around ground beef, chicken, and turkey, with a weekly planner, Sunday/Wednesday shopping lists, a pantry and freezer tracker, ratings, and sharing.
+High-protein meal prep for two: 100+ recipes built around ground beef, chicken, and turkey, with a flexible weekly list, a shopping list, a pantry and freezer tracker, ratings, and sharing.
 
 Live site: https://bobloblaw55.github.io/meal-prep/
 
@@ -8,8 +8,9 @@ Live site: https://bobloblaw55.github.io/meal-prep/
 
 - **Dinners** make tonight's dinner plus tomorrow's lunch for both people. **Breakfasts** make 4 mornings each.
 - Every recipe lists a bigger and a smaller portion with estimated macros, so both protein goals are visible at a glance.
-- **Week** generates a plan that leans toward top-rated recipes and meat already in the freezer, and avoids repeats from the last two weeks. Lock what you like, and swap or reshuffle the rest.
-- **List** splits shopping into the Sunday and Wednesday trips, pulls meat from the freezer first, hides stocked pantry staples, and estimates the spend.
+- **This week** is a plain list of recipes with no days attached. Add or remove them from any recipe card (the + button), the recipe page, or the pickers on This week. "Suggest one" and "Fill out the week" lean toward top-rated recipes and meat already in the freezer, and avoid repeats from the last two weeks. Mark a recipe "Made it" once it's cooked.
+- **Shopping** covers every recipe on This week that isn't made yet, pulls meat from the freezer first, hides stocked pantry staples, and estimates the spend.
+- Navigation is a bottom tab bar: Recipes, This week (badge shows how many recipes), Shopping, Pantry, Settings.
 - Ratings, notes, pantry, freezer counts, and the plan are saved on each phone. Use **More → Send my data to another phone** to sync.
 
 ## Adding or editing recipes
