@@ -237,7 +237,7 @@ function guessProtein(rows) {
   for (const [p, keys] of Object.entries(MEAT)) { const g = rows.filter((r) => keys.includes(r.key)).reduce((a, r) => a + r.q * (ingDef(r.key).g || 0), 0); if (g > most) { most = g; best = p; } }
   return best;
 }
-function guessMeal(text) { return /breakfast|egg bites|overnight oats|pancake|waffle|french toast|omelet|frittata|morning|bagel/i.test(text) ? "breakfast" : /\blunch\b/i.test(text) ? "lunch" : "dinner"; }
+function guessMeal(text) { return /\bsnacks?\b|protein balls?|energy bites|bites\b|dip\b|jerky|roll-?ups?/i.test(text) && !/dinner/i.test(text) ? "snack" : /breakfast|egg bites|overnight oats|pancake|waffle|french toast|omelet|frittata|morning|bagel/i.test(text) ? "breakfast" : /\blunch\b/i.test(text) ? "lunch" : "dinner"; }
 function guessCuisine(t) {
   return /gochujang|soy sauce|teriyaki|korean|sesame|asian|stir fry|thai|mongolian|orange chicken|fried rice|bulgogi/i.test(t) ? "Asian" : /taco|burrito|salsa|enchilada|fajita|quesadilla|tex|mexican|chipotle|crunchwrap/i.test(t) ? "Tex-Mex"
     : /marinara|pesto|parm|italian|lasagna|alfredo|pasta/i.test(t) ? "Italian" : /greek|tzatziki|mediterranean|feta|gyro|shawarma/i.test(t) ? "Mediterranean" : /bbq|barbecue|buffalo/i.test(t) ? "BBQ" : "American";
@@ -347,7 +347,7 @@ function openOwnForm(prefill = {}) {
       <h3>Check it over</h3>
       <label class="field">Name<input id="fTitle" value="${esc(F.title)}" placeholder="e.g. Korean beef rice bowls"></label>
       <span class="flabel">Meal</span>
-      <div class="seg seg-sm" role="group" aria-label="Meal">${["breakfast", "lunch", "dinner"].map((m) => `<button type="button" data-meal="${m}" aria-pressed="${F.meal === m}">${MEAL_LABEL[m]}</button>`).join("")}</div>
+      <div class="seg seg-sm" role="group" aria-label="Meal">${["breakfast", "lunch", "snack", "dinner"].map((m) => `<button type="button" data-meal="${m}" aria-pressed="${F.meal === m}">${MEAL_LABEL[m]}</button>`).join("")}</div>
       <span class="flabel">Main protein (the card's color)</span>
       <div class="seg seg-sm" role="group" aria-label="Main protein">${PROTEINS.map(([v, l]) => `<button type="button" data-prot="${v}" aria-pressed="${F.protein === v}">${esc(l)}</button>`).join("")}</div>
       <div class="two">
@@ -414,7 +414,7 @@ function readIntoForm(drawRows, note = "") {
   F.title = P.title && P.title.split(" ").length <= 8 ? P.title : autoTitle(F.rows) || P.title;
   F.steps = P.steps.join("\n");
   F.meal = guessMeal(text); F.protein = guessProtein(F.rows);
-  F.servings = P.servings || (F.meal === "breakfast" ? 12 : 6);
+  F.servings = P.servings || (["breakfast", "snack"].includes(F.meal) ? 12 : 6);
   F.total = P.minutes || 30;
   if (/freez/i.test(text)) F.storage = "Fridge 4 days, or freeze up to 2 months.";
   const keep = { url: $("#fUrl").value.trim(), text, editing: F.editing };

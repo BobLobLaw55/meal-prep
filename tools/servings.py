@@ -9,6 +9,7 @@ DEFAULTS = {
     "breakfast": dict(servings=12, sA=2, sB=1, label="1/12 of the batch"),
     "dinner": dict(servings=6, sA=2, sB=1, label="⅙ of the batch"),
     "lunch": dict(servings=6, sA=2, sB=1, label="⅙ of the batch"),
+    "snack": dict(servings=12, sA=2, sB=1, label="1/12 of the batch"),
 }
 
 LABELS = {

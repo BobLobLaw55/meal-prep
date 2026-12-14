@@ -1,6 +1,6 @@
 # Prep Counter
 
-High-protein meal prep for two: 100+ recipes built around ground beef, chicken, and turkey, with a flexible weekly list, a shopping list, a pantry and freezer tracker, ratings, and sharing.
+High-protein meal prep for two: 117 recipes (breakfasts, lunches, snacks, dinners) built around ground beef, chicken, and turkey, with a flexible weekly list, a shopping list, a pantry and freezer tracker, ratings, and sharing.
 
 Live site: https://bobloblaw55.github.io/meal-prep/
 
@@ -15,12 +15,13 @@ Live site: https://bobloblaw55.github.io/meal-prep/
 - **Stock-up alerts**: set a target price per pound for each freezer meat in Pantry. When the weekly prices beat it, Pantry and Shopping say where.
 - **Your own recipes**: Recipes, then "Add a recipe". Paste a TikTok or Instagram link (saved as the source), then paste the caption or add screenshots. Screenshots are read on the phone with Tesseract.js. Ingredients are matched to the app's list for macros and shopping, and you can fix any match. Saved per phone and copied with "Send our data". Code: `own.js`.
 - **Offline**: `sw.js` caches the app and data, so the list works in the store with no signal.
-- Navigation is a bottom tab bar: Recipes, This week (badge shows how many recipes), Shopping, Pantry, Settings.
+- **Recipes** opens on a meal dropdown (Breakfast, Lunch, Snack, Dinner) with food-type chips for protein, flavor, and how it's cooked. Every recipe has a **Make this** button that adds it to My list.
+- Navigation is a bottom tab bar: Recipes, Shopping, My list (badge shows how many recipes), Pantry, Settings.
 - Ratings, notes, pantry, freezer counts, and the plan are saved on each phone. Use **More → Send my data to another phone** to sync.
 
 ## Adding or editing recipes
 
-Recipes live in `tools/recipes_breakfast.py`, `tools/recipes_lunch.py`, and `tools/recipes_dinner.py`; serving sizes and photos in `tools/servings.py`, and ingredients (with macros and prices) in `tools/ingredients.py`. After editing, run:
+Recipes live in `tools/recipes_*.py` (snacks in `tools/recipes_snack.py`, with their photos and extra ingredients); serving sizes and photos in `tools/servings.py`, and ingredients (with macros and prices) in `tools/ingredients.py`. After editing, run:
 
 ```
 python3 tools/build.py

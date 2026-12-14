@@ -2030,6 +2030,90 @@
    "pantry": "have",
    "hint": null,
    "stock": null
+  },
+  "pb": {
+   "name": "creamy peanut butter (natural, drippy)",
+   "unit": "tbsp",
+   "g": 16,
+   "kcal": 588,
+   "p": 25,
+   "c": 20,
+   "f": 50,
+   "price": 0.12,
+   "aisle": "Pantry",
+   "pantry": "check",
+   "hint": "16 oz jar ≈ 28 tbsp",
+   "stock": null
+  },
+  "chocchips": {
+   "name": "mini semisweet chocolate chips",
+   "unit": "tbsp",
+   "g": 11,
+   "kcal": 480,
+   "p": 4,
+   "c": 64,
+   "f": 30,
+   "price": 0.12,
+   "aisle": "Pantry",
+   "pantry": "check",
+   "hint": "10 oz bag",
+   "stock": null
+  },
+  "cocoa": {
+   "name": "unsweetened cocoa powder",
+   "unit": "tbsp",
+   "g": 5.4,
+   "kcal": 228,
+   "p": 20,
+   "c": 58,
+   "f": 14,
+   "price": 0.12,
+   "aisle": "Pantry",
+   "pantry": "check",
+   "hint": "8 oz can ≈ 40 tbsp",
+   "stock": null
+  },
+  "stringcheese": {
+   "name": "part-skim mozzarella string cheese",
+   "unit": "each",
+   "g": 28,
+   "kcal": 286,
+   "p": 25,
+   "c": 3.6,
+   "f": 21,
+   "price": 0.4,
+   "aisle": "Dairy & Eggs",
+   "pantry": null,
+   "hint": "12-pack",
+   "stock": null
+  },
+  "everything": {
+   "name": "everything bagel seasoning",
+   "unit": "tbsp",
+   "g": 9,
+   "kcal": 450,
+   "p": 16,
+   "c": 25,
+   "f": 35,
+   "price": 0.15,
+   "aisle": "Spices & Seasonings",
+   "pantry": null,
+   "hint": "one jar lasts months",
+   "stock": null
+  },
+  "minipeppers": {
+   "name": "mini sweet peppers",
+   "unit": "lb",
+   "g": 454,
+   "kcal": 26,
+   "p": 1,
+   "c": 6,
+   "f": 0.3,
+   "price": 3.5,
+   "aisle": "Produce",
+   "pantry": null,
+   "hint": "1 lb bag ≈ 20–24 peppers",
+   "stock": null
   }
  },
  "stock": {
@@ -15028,6 +15112,1716 @@
    "source": {
     "name": "Skinnytaste",
     "url": "https://www.skinnytaste.com/escarole-soup-with-turkey-meatballs-52/"
+   }
+  },
+  {
+   "id": "buffalo-chicken-cottage-dip",
+   "title": "Buffalo Chicken Cottage Cheese Dip",
+   "protein": "Chicken",
+   "cuisine": "American",
+   "heat": "medium",
+   "active": 20,
+   "total": 40,
+   "freezer": false,
+   "equipment": [
+    "Stovetop",
+    "Blender",
+    "Oven"
+   ],
+   "tags": [
+    "Comfort",
+    "Grab & go"
+   ],
+   "blurb": "All the tang and heat of game-day buffalo dip, made creamy with blended cottage cheese and Greek yogurt instead of cream cheese. Pack it with celery and carrot sticks.",
+   "steps": [
+    "Cover the chicken with salted water, bring to a simmer, and poach 14–16 minutes to 160°F. Shred with two forks.",
+    "Blend the cottage cheese and yogurt until completely smooth, then stir in the hot sauce, ranch seasoning, and garlic powder.",
+    "Soften the onion in a nonstick skillet with a splash of water, 4 minutes. Fold it into the sauce with the chicken and ¾ cup cheddar.",
+    "Spread in a small baking dish, top with the rest of the cheddar, and bake at 375°F for 15–20 minutes until bubbly.",
+    "Cool, then portion into 12 small containers (about ½ cup each) with the celery and carrot sticks packed alongside."
+   ],
+   "storage": "Fridge 4 days.",
+   "reheat": "Microwave the dip 45–60 sec and stir, or eat it cold. Veggies stay cold.",
+   "meal": "snack",
+   "ingredients": [
+    {
+     "k": "breast",
+     "q": 1.5,
+     "n": ""
+    },
+    {
+     "k": "cottage",
+     "q": 1.5,
+     "n": ""
+    },
+    {
+     "k": "yogurt",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "hotsauce",
+     "q": 6,
+     "n": ""
+    },
+    {
+     "k": "ranchseason",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "garlicpowder",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "onion",
+     "q": 0.5,
+     "n": "finely diced"
+    },
+    {
+     "k": "cheddar",
+     "q": 1,
+     "n": "divided"
+    },
+    {
+     "k": "celery",
+     "q": 12,
+     "n": "cut into sticks"
+    },
+    {
+     "k": "carrots",
+     "q": 1,
+     "n": "cut into sticks"
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 1998,
+    "p": 248,
+    "c": 94,
+    "f": 66
+   },
+   "perServing": {
+    "kcal": 167,
+    "p": 21,
+    "c": 8,
+    "f": 6
+   },
+   "macrosA": {
+    "kcal": 333,
+    "p": 41,
+    "c": 16,
+    "f": 11
+   },
+   "macrosB": {
+    "kcal": 167,
+    "p": 21,
+    "c": 8,
+    "f": 6
+   },
+   "cost": 14.9,
+   "photo": "https://images.unsplash.com/photo-1780037384670-63862da64775?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1780037384670-63862da64775?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "Healthy Fitness Meals",
+    "url": "https://healthyfitnessmeals.com/cottage-cheese-buffalo-chicken-dip/"
+   }
+  },
+  {
+   "id": "turkey-pepperoni-pizza-bites",
+   "title": "Turkey Pepperoni Pizza Bites",
+   "protein": "Turkey",
+   "cuisine": "Italian",
+   "active": 15,
+   "total": 35,
+   "freezer": true,
+   "equipment": [
+    "Oven",
+    "Muffin tin",
+    "Blender"
+   ],
+   "tags": [
+    "Freezer stash",
+    "Grab & go",
+    "Comfort"
+   ],
+   "blurb": "Fluffy mini-muffin pizza bites made with Kodiak mix and blended cottage cheese, loaded with turkey pepperoni and mozzarella. Dunk them in warm marinara.",
+   "steps": [
+    "Heat the oven to 375°F and grease a 24-cup mini muffin tin (or use a regular tin for 12 bigger bites).",
+    "Blend the cottage cheese and eggs until smooth.",
+    "Stir the Kodiak mix, baking powder, Italian seasoning, and garlic powder together, then fold in the cottage cheese mixture, 1¼ cups mozzarella, and most of the pepperoni.",
+    "Spoon into the cups, top with the remaining mozzarella, pepperoni, and the parmesan.",
+    "Bake 16–20 minutes until puffed and golden. Cool 5 minutes before popping out. Two mini bites per serving."
+   ],
+   "storage": "Fridge 4 days, or freeze up to 2 months.",
+   "reheat": "Microwave 30–45 sec (60 from frozen), or air fry 4 min at 350°F. Warm the marinara separately.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "kodiak",
+     "q": 1.5,
+     "n": ""
+    },
+    {
+     "k": "bakingpowder",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "italian",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "garlicpowder",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "cottage",
+     "q": 1.5,
+     "n": "blended smooth"
+    },
+    {
+     "k": "eggs",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "mozz",
+     "q": 1.5,
+     "n": ""
+    },
+    {
+     "k": "tpepperoni",
+     "q": 4,
+     "n": "chopped"
+    },
+    {
+     "k": "parm",
+     "q": 0.25,
+     "n": ""
+    },
+    {
+     "k": "marinara",
+     "q": 0.5,
+     "n": "for dipping"
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 2144,
+    "p": 173,
+    "c": 137,
+    "f": 97
+   },
+   "perServing": {
+    "kcal": 179,
+    "p": 14,
+    "c": 11,
+    "f": 8
+   },
+   "macrosA": {
+    "kcal": 357,
+    "p": 29,
+    "c": 23,
+    "f": 16
+   },
+   "macrosB": {
+    "kcal": 179,
+    "p": 14,
+    "c": 11,
+    "f": 8
+   },
+   "cost": 12.82,
+   "photo": "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "The Cheese Knees",
+    "url": "https://cheeseknees.com/pizza-bites-recipe/"
+   }
+  },
+  {
+   "id": "chicken-salad-cucumber-boats",
+   "title": "Chicken Salad Cucumber Boats",
+   "protein": "Chicken",
+   "cuisine": "American",
+   "active": 25,
+   "total": 40,
+   "freezer": false,
+   "equipment": [
+    "Stovetop",
+    "No cook"
+   ],
+   "tags": [
+    "No reheat",
+    "Quick"
+   ],
+   "blurb": "Crunchy hollowed-out cucumber halves filled with a lemony Greek-yogurt chicken salad with celery, dill, and a few dried cranberries.",
+   "steps": [
+    "Poach the chicken in simmering salted water 14–16 minutes to 160°F. Cool and chop finely.",
+    "Whisk the yogurt, Dijon, lemon juice, dill, garlic powder, salt, and pepper.",
+    "Fold in the chicken, celery, red onion, and cranberries. Portion the salad into 12 containers.",
+    "Halve the cucumbers lengthwise and scoop out the seeds with a spoon. Wrap them in a paper towel and store separately.",
+    "To eat, spoon the salad into a cucumber half (Tyler gets two)."
+   ],
+   "storage": "Fridge 4 days (keep the cucumbers separate).",
+   "reheat": "Eat cold.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "breast",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "yogurt",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "dijon",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "lemonjuice",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "dill",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "garlicpowder",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "salt",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "blackpepper",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "celery",
+     "q": 3,
+     "n": "finely diced"
+    },
+    {
+     "k": "redonion",
+     "q": 0.25,
+     "n": "minced"
+    },
+    {
+     "k": "craisins",
+     "q": 4,
+     "n": "chopped"
+    },
+    {
+     "k": "cucumber",
+     "q": 6,
+     "n": ""
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 1688,
+    "p": 245,
+    "c": 117,
+    "f": 28
+   },
+   "perServing": {
+    "kcal": 141,
+    "p": 20,
+    "c": 10,
+    "f": 2
+   },
+   "macrosA": {
+    "kcal": 281,
+    "p": 41,
+    "c": 20,
+    "f": 5
+   },
+   "macrosB": {
+    "kcal": 141,
+    "p": 20,
+    "c": 10,
+    "f": 2
+   },
+   "cost": 14.91,
+   "photo": "https://images.unsplash.com/photo-1761095596684-0764856a05e1?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1761095596684-0764856a05e1?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "Belly Full",
+    "url": "https://bellyfull.net/chicken-salad-cucumber-boats/"
+   }
+  },
+  {
+   "id": "peanut-butter-protein-balls",
+   "title": "Peanut Butter Protein Balls",
+   "protein": "Dairy",
+   "cuisine": "American",
+   "active": 15,
+   "total": 45,
+   "freezer": true,
+   "equipment": [
+    "No cook"
+   ],
+   "tags": [
+    "Sweet",
+    "No cook",
+    "Grab & go",
+    "Freezer stash"
+   ],
+   "blurb": "No-bake peanut butter oat bites with vanilla whey, chia, and a few mini chocolate chips. Two balls is a snack, and they live happily in the freezer.",
+   "steps": [
+    "Stir the peanut butter, honey, and vanilla together until smooth (warm the peanut butter 15 seconds if it's stiff).",
+    "Add the whey, oats, and chia and mix with a sturdy spatula, then your hands. Add almond milk a tablespoon at a time just until it holds together.",
+    "Fold in the chocolate chips and chill the mixture 15 minutes so it's easier to roll.",
+    "Roll into 24 balls (about 1 heaping tablespoon each) and set on a parchment-lined tray.",
+    "Chill 15 minutes until firm, then pack 2 per serving."
+   ],
+   "storage": "Fridge 1 week, or freeze up to 3 months.",
+   "reheat": "Eat cold, or straight from the freezer after 5 minutes.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "pb",
+     "q": 12,
+     "n": ""
+    },
+    {
+     "k": "honey",
+     "q": 3,
+     "n": ""
+    },
+    {
+     "k": "vanilla",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "whey",
+     "q": 5,
+     "n": ""
+    },
+    {
+     "k": "oats",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "chia",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "chocchips",
+     "q": 3,
+     "n": ""
+    },
+    {
+     "k": "almondmilk",
+     "q": 0.25,
+     "n": "as needed"
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 2516,
+    "p": 184,
+    "c": 192,
+    "f": 127
+   },
+   "perServing": {
+    "kcal": 210,
+    "p": 15,
+    "c": 16,
+    "f": 11
+   },
+   "macrosA": {
+    "kcal": 419,
+    "p": 31,
+    "c": 32,
+    "f": 21
+   },
+   "macrosB": {
+    "kcal": 210,
+    "p": 15,
+    "c": 16,
+    "f": 11
+   },
+   "cost": 8.5,
+   "photo": "https://images.unsplash.com/photo-1787788629722-02cf905bb188?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1787788629722-02cf905bb188?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "Well Plated by Erin",
+    "url": "https://www.wellplated.com/peanut-butter-protein-balls/"
+   }
+  },
+  {
+   "id": "turkey-pickle-roll-ups",
+   "title": "Turkey Provolone Pickle Roll-Ups",
+   "protein": "Turkey",
+   "cuisine": "American",
+   "active": 15,
+   "total": 15,
+   "freezer": false,
+   "equipment": [
+    "No cook"
+   ],
+   "tags": [
+    "No cook",
+    "No reheat",
+    "Grab & go",
+    "Quick"
+   ],
+   "blurb": "Deli turkey and provolone swiped with dill-ranch cream cheese and wrapped around a crunchy pickle spear. Slice into pinwheels or eat them whole.",
+   "steps": [
+    "Mash the cream cheese with the ranch seasoning, dill, and garlic powder until smooth.",
+    "Lay out 2 overlapping slices of turkey (about 2 oz) and top with a slice of provolone.",
+    "Spread a thin layer of the cream cheese over the cheese, set a pickle spear at one edge, and roll up tightly.",
+    "Repeat to make 12 roll-ups. Wrap each one in plastic, or pack them seam-side down in containers.",
+    "Slice into 1-inch pinwheels if you like, or eat them whole."
+   ],
+   "storage": "Fridge 4 days.",
+   "reheat": "Eat cold.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "creamcheese",
+     "q": 6,
+     "n": "softened"
+    },
+    {
+     "k": "ranchseason",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "dill",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "garlicpowder",
+     "q": 0.25,
+     "n": ""
+    },
+    {
+     "k": "deliturkey",
+     "q": 24,
+     "n": "sliced thin"
+    },
+    {
+     "k": "provolone",
+     "q": 12,
+     "n": ""
+    },
+    {
+     "k": "pickles",
+     "q": 12,
+     "n": "12 spears, patted very dry"
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 1932,
+    "p": 202,
+    "c": 44,
+    "f": 104
+   },
+   "perServing": {
+    "kcal": 161,
+    "p": 17,
+    "c": 4,
+    "f": 9
+   },
+   "macrosA": {
+    "kcal": 322,
+    "p": 34,
+    "c": 7,
+    "f": 17
+   },
+   "macrosB": {
+    "kcal": 161,
+    "p": 17,
+    "c": 4,
+    "f": 9
+   },
+   "cost": 21.41,
+   "photo": "https://images.unsplash.com/photo-1758972573607-509448e9f3e4?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1758972573607-509448e9f3e4?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "Weelicious",
+    "url": "https://weelicious.com/turkey-pickle-roll-ups-recipe/"
+   }
+  },
+  {
+   "id": "oven-ground-beef-jerky",
+   "title": "Oven Ground Beef Jerky Strips",
+   "protein": "Beef",
+   "cuisine": "BBQ",
+   "active": 20,
+   "total": 300,
+   "freezer": true,
+   "equipment": [
+    "Oven"
+   ],
+   "tags": [
+    "Grab & go",
+    "No reheat",
+    "Freezer stash"
+   ],
+   "blurb": "Savory, peppery jerky strips made from lean ground beef and Kinder's steak seasoning, slow-dried in the oven. Way cheaper than store-bought sticks.",
+   "steps": [
+    "Mix the beef thoroughly with the aminos, Worcestershire, honey, and all the seasonings. Cover and chill 1 hour (or overnight).",
+    "Heat the oven to its lowest setting, 170°F, and set wire racks over foil-lined sheet pans.",
+    "Roll the meat between two sheets of parchment to about ⅛ inch thick, peel off the top sheet, and cut into 1-inch strips. Transfer the strips to the racks.",
+    "Dry with the oven door propped open a crack, 3½–4½ hours, until the strips bend and crack but don't snap.",
+    "For safety, finish at 275°F for 10 minutes so the meat reaches 160°F. Blot off any fat, cool completely, and bag about 2 oz per serving."
+   ],
+   "storage": "Fridge 2 weeks, or freeze up to 3 months.",
+   "reheat": "Eat at room temperature.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "beef93",
+     "q": 3,
+     "n": ""
+    },
+    {
+     "k": "aminos",
+     "q": 3,
+     "n": ""
+    },
+    {
+     "k": "worcester",
+     "q": 3,
+     "n": ""
+    },
+    {
+     "k": "honey",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "steakseason",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "garlicpowder",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "onionpowder",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "smokedpaprika",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "blackpepper",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "redpepper",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "salt",
+     "q": 1,
+     "n": ""
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 2251,
+    "p": 288,
+    "c": 45,
+    "f": 95
+   },
+   "perServing": {
+    "kcal": 188,
+    "p": 24,
+    "c": 4,
+    "f": 8
+   },
+   "macrosA": {
+    "kcal": 375,
+    "p": 48,
+    "c": 8,
+    "f": 16
+   },
+   "macrosB": {
+    "kcal": 188,
+    "p": 24,
+    "c": 4,
+    "f": 8
+   },
+   "cost": 21.18,
+   "photo": "https://images.unsplash.com/photo-1652209695374-7a91c243f12f?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1652209695374-7a91c243f12f?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "Hey Grill Hey",
+    "url": "https://heygrillhey.com/ground-beef-jerky/"
+   }
+  },
+  {
+   "id": "beefy-cottage-cheese-queso",
+   "title": "Beefy Cottage Cheese Queso",
+   "protein": "Beef",
+   "cuisine": "Tex-Mex",
+   "active": 20,
+   "total": 25,
+   "freezer": false,
+   "equipment": [
+    "Stovetop",
+    "Blender"
+   ],
+   "tags": [
+    "Comfort",
+    "Quick"
+   ],
+   "blurb": "Silky blender queso made from cottage cheese and sharp cheddar, stirred with taco-spiced lean beef and green chiles. Scoop with bell pepper strips.",
+   "steps": [
+    "Brown the beef with the chili powder, cumin, garlic and onion powder, and salt, breaking it into small crumbles. Drain.",
+    "Blend the cottage cheese until completely smooth.",
+    "Pour it into a saucepan with the cheddar and warm over medium-low, stirring constantly, until melted and silky. Don't let it boil.",
+    "Stir in the beef, green chiles, and salsa. Thin with a splash of milk if it's too thick.",
+    "Portion about ½ cup per container and pack the pepper strips separately."
+   ],
+   "storage": "Fridge 4 days.",
+   "reheat": "Microwave 45–60 sec, stirring halfway. Add a splash of milk if it tightens up.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "beef93",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "chilipowder",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "cumin",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "garlicpowder",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "onionpowder",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "salt",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "cottage",
+     "q": 3,
+     "n": ""
+    },
+    {
+     "k": "cheddar",
+     "q": 1.5,
+     "n": ""
+    },
+    {
+     "k": "chiles",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "salsa",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "pepper",
+     "q": 4,
+     "n": "cut into strips"
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 2183,
+    "p": 216,
+    "c": 94,
+    "f": 106
+   },
+   "perServing": {
+    "kcal": 182,
+    "p": 18,
+    "c": 8,
+    "f": 9
+   },
+   "macrosA": {
+    "kcal": 364,
+    "p": 36,
+    "c": 16,
+    "f": 18
+   },
+   "macrosB": {
+    "kcal": 182,
+    "p": 18,
+    "c": 8,
+    "f": 9
+   },
+   "cost": 20.0,
+   "photo": "https://images.unsplash.com/photo-1734772257288-d53770c7707f?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1734772257288-d53770c7707f?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "The Big Man's World",
+    "url": "https://thebigmansworld.com/cottage-cheese-queso/"
+   }
+  },
+  {
+   "id": "chocolate-protein-pudding-cups",
+   "title": "Chocolate Protein Pudding Cups",
+   "protein": "Dairy",
+   "cuisine": "American",
+   "active": 10,
+   "total": 40,
+   "freezer": false,
+   "equipment": [
+    "No cook"
+   ],
+   "tags": [
+    "Sweet",
+    "No cook",
+    "Grab & go"
+   ],
+   "blurb": "Thick, chocolatey pudding made from just Greek yogurt, whey, and cocoa. It tastes like dessert and has 20+ grams of protein per cup.",
+   "steps": [
+    "Whisk the whey, cocoa, and salt together in a big bowl to break up any lumps.",
+    "Add the yogurt, maple syrup, and vanilla and whisk hard until smooth and glossy.",
+    "Loosen with almond milk a few tablespoons at a time until it's pudding-thick.",
+    "Divide among 12 small jars (about ½ cup each), top with the berries, and chill 30 minutes to set."
+   ],
+   "storage": "Fridge 5 days.",
+   "reheat": "Eat cold.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "yogurt",
+     "q": 5,
+     "n": ""
+    },
+    {
+     "k": "whey",
+     "q": 5,
+     "n": ""
+    },
+    {
+     "k": "cocoa",
+     "q": 6,
+     "n": ""
+    },
+    {
+     "k": "maple",
+     "q": 3,
+     "n": ""
+    },
+    {
+     "k": "vanilla",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "salt",
+     "q": 0.25,
+     "n": ""
+    },
+    {
+     "k": "almondmilk",
+     "q": 0.75,
+     "n": "as needed"
+    },
+    {
+     "k": "berries",
+     "q": 2,
+     "n": "thawed, for topping"
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 1728,
+    "p": 256,
+    "c": 153,
+    "f": 20
+   },
+   "perServing": {
+    "kcal": 144,
+    "p": 21,
+    "c": 13,
+    "f": 2
+   },
+   "macrosA": {
+    "kcal": 288,
+    "p": 43,
+    "c": 26,
+    "f": 3
+   },
+   "macrosB": {
+    "kcal": 144,
+    "p": 21,
+    "c": 13,
+    "f": 2
+   },
+   "cost": 15.83,
+   "photo": "https://images.unsplash.com/photo-1644797591725-09b2f20177dd?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1644797591725-09b2f20177dd?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "The Big Man's World",
+    "url": "https://thebigmansworld.com/protein-pudding/"
+   }
+  },
+  {
+   "id": "egg-cheese-snack-packs",
+   "title": "Hard-Boiled Egg & Cheese Snack Packs",
+   "protein": "Dairy",
+   "cuisine": "American",
+   "active": 15,
+   "total": 30,
+   "freezer": false,
+   "equipment": [
+    "Stovetop"
+   ],
+   "tags": [
+    "Grab & go",
+    "No reheat"
+   ],
+   "blurb": "A homemade protein box: two everything-seasoned hard-boiled eggs, a string cheese, and crunchy veggies. Zero effort once they're packed.",
+   "steps": [
+    "Lower the eggs into boiling water, cook exactly 12 minutes, then move them to an ice bath for 10 minutes.",
+    "Peel the eggs (tap all over and peel under running water) and pat dry.",
+    "Pack 2 eggs per container with a string cheese and a handful of tomatoes, cucumber, and carrots.",
+    "Put the everything bagel seasoning in a small shaker or a corner of each container. Sprinkle it on the halved eggs when you eat them."
+   ],
+   "storage": "Fridge 5 days (peeled eggs keep best dry and covered).",
+   "reheat": "Eat cold.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "eggs",
+     "q": 24,
+     "n": ""
+    },
+    {
+     "k": "everything",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "stringcheese",
+     "q": 12,
+     "n": ""
+    },
+    {
+     "k": "cherrytom",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "cucumber",
+     "q": 1,
+     "n": "sliced"
+    },
+    {
+     "k": "carrots",
+     "q": 0.5,
+     "n": "cut into sticks"
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 3004,
+    "p": 248,
+    "c": 81,
+    "f": 193
+   },
+   "perServing": {
+    "kcal": 250,
+    "p": 21,
+    "c": 7,
+    "f": 16
+   },
+   "macrosA": {
+    "kcal": 501,
+    "p": 41,
+    "c": 13,
+    "f": 32
+   },
+   "macrosB": {
+    "kcal": 250,
+    "p": 21,
+    "c": 7,
+    "f": 16
+   },
+   "cost": 19.6,
+   "photo": "https://images.unsplash.com/photo-1577111064880-4601019411fe?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1577111064880-4601019411fe?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "The Forked Spoon",
+    "url": "https://theforkedspoon.com/protein-snack-pack-lunch-meal-prep/"
+   }
+  },
+  {
+   "id": "air-fryer-italian-turkey-meatballs",
+   "title": "Air Fryer Italian Turkey Meatballs",
+   "protein": "Turkey",
+   "cuisine": "Italian",
+   "active": 20,
+   "total": 35,
+   "freezer": true,
+   "equipment": [
+    "Air fryer"
+   ],
+   "tags": [
+    "Freezer stash",
+    "Grab & go",
+    "Comfort"
+   ],
+   "blurb": "Small, juicy parmesan-herb turkey meatballs that crisp up in the air fryer in 10 minutes. Four meatballs plus a cup of marinara for dunking is a snack.",
+   "steps": [
+    "Mix the eggs, panko, parmesan, Dijon, and seasonings in a big bowl, then gently work in the turkey until just combined.",
+    "Roll into 48 meatballs, about 1 inch across (a small cookie scoop helps).",
+    "Air fry at 380°F in a single layer, in batches, 9–11 minutes, shaking halfway, until 165°F inside.",
+    "Cool and pack 4 per serving with a small cup of marinara."
+   ],
+   "storage": "Fridge 4 days, or freeze up to 3 months.",
+   "reheat": "Microwave 45–60 sec with the marinara, or air fry 4 min at 360°F (7 from frozen).",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "turkey",
+     "q": 2.5,
+     "n": ""
+    },
+    {
+     "k": "eggs",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "panko",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "parm",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "dijon",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "italian",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "garlicpowder",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "onionpowder",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "salt",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "marinara",
+     "q": 1,
+     "n": "for dipping"
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 2726,
+    "p": 261,
+    "c": 67,
+    "f": 150
+   },
+   "perServing": {
+    "kcal": 227,
+    "p": 22,
+    "c": 6,
+    "f": 12
+   },
+   "macrosA": {
+    "kcal": 454,
+    "p": 43,
+    "c": 11,
+    "f": 25
+   },
+   "macrosB": {
+    "kcal": 227,
+    "p": 22,
+    "c": 6,
+    "f": 12
+   },
+   "cost": 21.14,
+   "photo": "https://images.unsplash.com/photo-1680990999782-ba7fe26e4d0b?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1680990999782-ba7fe26e4d0b?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "Healthful Blondie",
+    "url": "https://healthfulblondie.com/air-fryer-turkey-meatballs/"
+   }
+  },
+  {
+   "id": "taco-stuffed-mini-peppers",
+   "title": "Taco-Stuffed Mini Peppers",
+   "protein": "Beef",
+   "cuisine": "Tex-Mex",
+   "active": 25,
+   "total": 40,
+   "freezer": false,
+   "equipment": [
+    "Oven",
+    "Stovetop"
+   ],
+   "tags": [
+    "Sheet pan",
+    "Comfort"
+   ],
+   "blurb": "Sweet mini peppers stuffed with salsa-simmered taco beef and baked under melty cheddar. Finish with a dollop of Greek yogurt.",
+   "steps": [
+    "Heat the oven to 400°F and line a sheet pan with foil.",
+    "Brown the beef with the onion and garlic. Drain, then stir in the spices and salsa and simmer until thick, 3–4 minutes.",
+    "Arrange the pepper halves cut-side up on the pan and spoon in the filling. Top with cheddar.",
+    "Bake 12–15 minutes until the peppers are tender-crisp and the cheese is bubbly.",
+    "Cool, then pack 4 halves per serving with a spoonful of yogurt and cilantro on the side."
+   ],
+   "storage": "Fridge 4 days.",
+   "reheat": "Microwave 60–75 sec, or air fry 4 min at 375°F. Yogurt goes on after.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "minipeppers",
+     "q": 1.5,
+     "n": "halved lengthwise, seeded"
+    },
+    {
+     "k": "beef93",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "onion",
+     "q": 1,
+     "n": "finely diced"
+    },
+    {
+     "k": "garlic",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "chilipowder",
+     "q": 4,
+     "n": ""
+    },
+    {
+     "k": "cumin",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "smokedpaprika",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "oregano",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "salt",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "salsa",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "cheddar",
+     "q": 1.5,
+     "n": ""
+    },
+    {
+     "k": "yogurt",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "cilantro",
+     "q": 0.5,
+     "n": "chopped"
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 2482,
+    "p": 256,
+    "c": 86,
+    "f": 123
+   },
+   "perServing": {
+    "kcal": 207,
+    "p": 21,
+    "c": 7,
+    "f": 10
+   },
+   "macrosA": {
+    "kcal": 414,
+    "p": 43,
+    "c": 14,
+    "f": 20
+   },
+   "macrosB": {
+    "kcal": 207,
+    "p": 21,
+    "c": 7,
+    "f": 10
+   },
+   "cost": 24.5,
+   "photo": "https://images.unsplash.com/photo-1673646960062-9aeb2188335f?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1673646960062-9aeb2188335f?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "From A Chef's Kitchen",
+    "url": "https://www.fromachefskitchen.com/taco-stuffed-mini-peppers/"
+   }
+  },
+  {
+   "id": "kodiak-banana-protein-muffins",
+   "title": "Kodiak Banana Protein Muffins",
+   "protein": "Dairy",
+   "cuisine": "American",
+   "active": 15,
+   "total": 40,
+   "freezer": true,
+   "equipment": [
+    "Oven",
+    "Muffin tin"
+   ],
+   "tags": [
+    "Sweet",
+    "Freezer stash",
+    "Grab & go"
+   ],
+   "blurb": "Soft banana-bread muffins made with Kodiak mix, whey, and Greek yogurt. A sweet snack that still pulls its weight on protein.",
+   "steps": [
+    "Heat the oven to 350°F and line or grease a 12-cup muffin tin.",
+    "Whisk the banana, eggs, yogurt, milk, butter, maple syrup, and vanilla until smooth.",
+    "Stir in the Kodiak mix, whey, cinnamon, and baking powder until just combined. Fold in the chocolate chips.",
+    "Divide among the cups (they'll be full) and bake 20–24 minutes, until a toothpick comes out clean.",
+    "Cool completely before bagging."
+   ],
+   "storage": "Fridge 5 days, or freeze up to 3 months.",
+   "reheat": "Microwave 15–20 sec (40 sec from frozen), or eat at room temperature.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "banana",
+     "q": 3,
+     "n": "very ripe, mashed"
+    },
+    {
+     "k": "eggs",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "yogurt",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "milk",
+     "q": 0.75,
+     "n": ""
+    },
+    {
+     "k": "butter",
+     "q": 3,
+     "n": "melted"
+    },
+    {
+     "k": "maple",
+     "q": 3,
+     "n": ""
+    },
+    {
+     "k": "vanilla",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "kodiak",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "whey",
+     "q": 3,
+     "n": ""
+    },
+    {
+     "k": "cinnamon",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "bakingpowder",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "chocchips",
+     "q": 3,
+     "n": ""
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 2361,
+    "p": 165,
+    "c": 286,
+    "f": 71
+   },
+   "perServing": {
+    "kcal": 197,
+    "p": 14,
+    "c": 24,
+    "f": 6
+   },
+   "macrosA": {
+    "kcal": 394,
+    "p": 27,
+    "c": 48,
+    "f": 12
+   },
+   "macrosB": {
+    "kcal": 197,
+    "p": 14,
+    "c": 24,
+    "f": 6
+   },
+   "cost": 9.46,
+   "photo": "https://images.unsplash.com/photo-1557925923-6982bd9650ff?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1557925923-6982bd9650ff?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "Kathleen's Cravings",
+    "url": "https://kathleenscravings.com/kodiak-protein-banana-muffins/"
+   }
+  },
+  {
+   "id": "whipped-cottage-cheese-berry-cups",
+   "title": "Whipped Cottage Cheese Berry Cups",
+   "protein": "Dairy",
+   "cuisine": "American",
+   "active": 10,
+   "total": 10,
+   "freezer": false,
+   "equipment": [
+    "Blender",
+    "No cook"
+   ],
+   "tags": [
+    "Sweet",
+    "No cook",
+    "Grab & go",
+    "Quick"
+   ],
+   "blurb": "Cottage cheese whipped with vanilla whey and honey until it's as smooth as cheesecake filling, layered with berries and a sprinkle of chia.",
+   "steps": [
+    "Blend the cottage cheese, whey, honey, and vanilla in two batches until completely smooth and fluffy, about 1 minute each.",
+    "Spoon about ½ cup into each of 12 jars.",
+    "Top with the berries and their juices and a pinch of chia.",
+    "Lid and chill. The berries will soak in a little by day two, which is a good thing."
+   ],
+   "storage": "Fridge 4 days.",
+   "reheat": "Eat cold.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "cottage",
+     "q": 6,
+     "n": ""
+    },
+    {
+     "k": "whey",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "honey",
+     "q": 3,
+     "n": ""
+    },
+    {
+     "k": "vanilla",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "berries",
+     "q": 3,
+     "n": "thawed"
+    },
+    {
+     "k": "chia",
+     "q": 2,
+     "n": ""
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 1860,
+    "p": 198,
+    "c": 184,
+    "f": 43
+   },
+   "perServing": {
+    "kcal": 155,
+    "p": 16,
+    "c": 15,
+    "f": 4
+   },
+   "macrosA": {
+    "kcal": 310,
+    "p": 33,
+    "c": 31,
+    "f": 7
+   },
+   "macrosB": {
+    "kcal": 155,
+    "p": 16,
+    "c": 15,
+    "f": 4
+   },
+   "cost": 15.2,
+   "photo": "https://images.unsplash.com/photo-1597776776723-0153bbc0d3ad?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1597776776723-0153bbc0d3ad?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "Skinnytaste",
+    "url": "https://www.skinnytaste.com/high-protein-whipped-cottage-cheese-bowls/"
+   }
+  },
+  {
+   "id": "chicken-souvlaki-bites",
+   "title": "Chicken Souvlaki Bites with Tzatziki",
+   "protein": "Chicken",
+   "cuisine": "Mediterranean",
+   "active": 25,
+   "total": 60,
+   "freezer": false,
+   "equipment": [
+    "Air fryer"
+   ],
+   "tags": [
+    "Grab & go",
+    "No reheat"
+   ],
+   "blurb": "Lemon-garlic-oregano chicken bites, air fried until browned at the edges, with a thick homemade tzatziki for dipping. Great warm or cold.",
+   "steps": [
+    "Toss the chicken with the oil, 3 tbsp lemon juice, 2 tsp garlic, the oregano, salt, and pepper. Marinate 30 minutes (or up to overnight).",
+    "Thread onto short skewers if you like, or leave loose. Air fry at 400°F, 10–12 minutes, shaking halfway, until 160°F and browned.",
+    "Tzatziki: stir the yogurt, grated cucumber, dill, vinegar, and the remaining lemon juice and garlic with a pinch of salt.",
+    "Pack the chicken with a small cup of tzatziki."
+   ],
+   "storage": "Fridge 4 days.",
+   "reheat": "Eat cold, or microwave the chicken 45 sec. Tzatziki stays cold.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "breast",
+     "q": 2,
+     "n": "1-inch cubes"
+    },
+    {
+     "k": "oil",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "lemonjuice",
+     "q": 4,
+     "n": ""
+    },
+    {
+     "k": "garlic",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "oregano",
+     "q": 4,
+     "n": ""
+    },
+    {
+     "k": "salt",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "blackpepper",
+     "q": 0.5,
+     "n": ""
+    },
+    {
+     "k": "yogurt",
+     "q": 1.5,
+     "n": ""
+    },
+    {
+     "k": "cucumber",
+     "q": 1,
+     "n": "grated and squeezed dry"
+    },
+    {
+     "k": "dill",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "rwv",
+     "q": 1,
+     "n": ""
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 1629,
+    "p": 245,
+    "c": 33,
+    "f": 53
+   },
+   "perServing": {
+    "kcal": 136,
+    "p": 20,
+    "c": 3,
+    "f": 4
+   },
+   "macrosA": {
+    "kcal": 271,
+    "p": 41,
+    "c": 6,
+    "f": 9
+   },
+   "macrosB": {
+    "kcal": 136,
+    "p": 20,
+    "c": 3,
+    "f": 4
+   },
+   "cost": 11.02,
+   "photo": "https://images.unsplash.com/photo-1594266063697-304befca9629?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1594266063697-304befca9629?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "RecipeTin Eats",
+    "url": "https://www.recipetineats.com/chicken-souvlaki/"
+   }
+  },
+  {
+   "id": "everything-bagel-chicken-tenders",
+   "title": "Everything Bagel Chicken Tenders",
+   "protein": "Chicken",
+   "cuisine": "American",
+   "active": 20,
+   "total": 35,
+   "freezer": true,
+   "equipment": [
+    "Air fryer"
+   ],
+   "tags": [
+    "Grab & go",
+    "Freezer stash"
+   ],
+   "blurb": "Crunchy air-fried tenders coated in panko, parmesan, and everything bagel seasoning, with a Greek-yogurt honey mustard for dipping.",
+   "steps": [
+    "Beat the eggs in a shallow dish. In another, mix the panko, parmesan, and everything bagel seasoning.",
+    "Dip each tender in egg, then press firmly into the coating. Mist both sides with oil.",
+    "Air fry at 400°F in a single layer, 10–12 minutes, flipping halfway, until 160°F and golden.",
+    "Honey mustard: stir the yogurt, Dijon, and honey together.",
+    "Cool on a rack so they stay crisp, then pack about 2 tenders per serving with a cup of sauce."
+   ],
+   "storage": "Fridge 4 days, or freeze the tenders up to 2 months.",
+   "reheat": "Air fry 4–5 min at 370°F (8 from frozen), or microwave 60 sec.",
+   "meal": "snack",
+   "heat": "mild",
+   "ingredients": [
+    {
+     "k": "breast",
+     "q": 2,
+     "n": "cut into tenders"
+    },
+    {
+     "k": "eggs",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "panko",
+     "q": 0.75,
+     "n": ""
+    },
+    {
+     "k": "parm",
+     "q": 0.25,
+     "n": ""
+    },
+    {
+     "k": "everything",
+     "q": 4,
+     "n": ""
+    },
+    {
+     "k": "oil",
+     "q": 1,
+     "n": "spray"
+    },
+    {
+     "k": "yogurt",
+     "q": 1,
+     "n": ""
+    },
+    {
+     "k": "dijon",
+     "q": 2,
+     "n": ""
+    },
+    {
+     "k": "honey",
+     "q": 2,
+     "n": ""
+    }
+   ],
+   "servings": 12,
+   "sA": 2,
+   "sB": 1,
+   "servingLabel": "1/12 of the batch",
+   "batch": {
+    "kcal": 2086,
+    "p": 264,
+    "c": 90,
+    "f": 70
+   },
+   "perServing": {
+    "kcal": 174,
+    "p": 22,
+    "c": 7,
+    "f": 6
+   },
+   "macrosA": {
+    "kcal": 348,
+    "p": 44,
+    "c": 15,
+    "f": 12
+   },
+   "macrosB": {
+    "kcal": 174,
+    "p": 22,
+    "c": 7,
+    "f": 6
+   },
+   "cost": 11.74,
+   "photo": "https://images.unsplash.com/photo-1762631884776-e1a2e5cd6d8d?auto=format&fit=crop&w=900&q=70",
+   "thumb": "https://images.unsplash.com/photo-1762631884776-e1a2e5cd6d8d?auto=format&fit=crop&w=240&q=70",
+   "source": {
+    "name": "Hip2Save",
+    "url": "https://hip2save.com/recipes/everything-bagel-chicken-tenders/"
    }
   }
  ]

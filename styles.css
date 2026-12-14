@@ -342,3 +342,32 @@ textarea { width: 100%; min-height: 70px; padding: 10px 12px; border-radius: 12p
 .ing-name { grid-column: 3 / 5; padding: 8px; border: 1.5px solid var(--warn); border-radius: 10px; background: var(--card); font-size: 15px; }
 .ing-raw { grid-column: 1 / -1; font-size: 13px; color: var(--ink-2); }
 #addRow { margin-top: 10px; }
+
+/* ---------- Browse: meal dropdown, food types, Make this tiles ---------- */
+.browse-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 10px; }
+.meal-pick { position: relative; display: inline-flex; align-items: center; }
+.meal-pick select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: var(--ink); font: 800 34px/1.1 var(--font-head); letter-spacing: -0.025em; padding: 2px 40px 2px 0; cursor: pointer; }
+.meal-pick svg { position: absolute; right: 6px; width: 26px; height: 26px; pointer-events: none; color: var(--accent); }
+.type-row { margin: 10px 0 0; }
+.type-label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 6px; }
+.scroller { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px; scroll-padding: 0 16px; }
+.scroller::-webkit-scrollbar { display: none; }
+.scroller .chip { flex: none; }
+.count-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 8px; }
+.count-row .count { margin: 0; color: var(--ink-2); font-size: 15px; }
+.sort select { border: 1.5px solid var(--rule); background: var(--card); border-radius: 10px; padding: 6px 8px; font-size: 14px; font-weight: 700; }
+.tile-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; cursor: pointer; }
+.tile::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--ink-2); }
+.tile.Beef::after { background: var(--beef); } .tile.Chicken::after { background: var(--chicken); } .tile.Turkey::after { background: var(--turkey); } .tile.Dairy::after { background: var(--dairy); }
+.tile .ph { border-radius: 0; aspect-ratio: 4 / 3; }
+.tile-body { padding: 10px 12px 4px; flex: 1; }
+.tile .c-title { font-size: 16px; line-height: 1.22; margin: 0 0 4px; }
+.tile-meta { margin: 0; font-size: 13px; color: var(--ink-2); }
+.tile-meta b { color: var(--ink); }
+.make { margin: 8px 10px 10px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 15px; cursor: pointer; }
+.make svg { width: 17px; height: 17px; }
+.make[aria-pressed="true"] { background: var(--card); color: var(--accent); }
+.browse-head .btn { white-space: nowrap; flex: none; padding: 6px 12px; }
+.meal-pick select { max-width: 62vw; }

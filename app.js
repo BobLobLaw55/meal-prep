@@ -8,7 +8,7 @@ const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const DAY_FULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const PROTEINS = [["Beef", "Beef"], ["Chicken", "Chicken"], ["Turkey", "Turkey"], ["Dairy", "Eggs & dairy"]];
 const PROTEIN_LABEL = Object.fromEntries(PROTEINS);
-const MEAL_LABEL = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
+const MEAL_LABEL = { breakfast: "Breakfast", lunch: "Lunch", snack: "Snack", dinner: "Dinner" };
 const AISLES = ["Meat", "Produce", "Dairy & Eggs", "Bakery", "Frozen", "Pantry", "Condiments", "Spices & Seasonings"];
 const HANDY = [["quick", "30 min or less"], ["freezer", "Freezer-friendly"], ["Slow cooker", "Slow cooker"], ["Air fryer", "Air fryer"],
   ["Sheet pan", "Sheet pan"], ["One pot", "One pot"], ["Wrap", "Wraps"], ["Sandwich", "Sandwiches"], ["Pasta", "Pasta"], ["Bowl", "Bowls"], ["No reheat", "No reheating"], ["Yours", "Our own recipes"]];
@@ -16,7 +16,7 @@ const HANDY = [["quick", "30 min or less"], ["freezer", "Freezer-friendly"], ["S
 let DATA = null, R = {}, S = null, PRICES = null;
 const STORE_NAMES = { walmart: "Walmart", aldi: "Aldi", publix: "Publix", winndixie: "Winn-Dixie" };
 const PHOTOS = {}; // recipe id -> object URL of the user's own photo
-const ui = { group: "aisle", open: false, read: "", q: "", meal: "all", protein: "all", handy: new Set(), cuisine: "all", sort: "default", };
+const ui = { group: "aisle", open: false, read: "", q: "", meal: (() => { try { return localStorage.getItem("prepcounter:meal") || "dinner"; } catch (e) { return "dinner"; } })(), protein: "all", flavor: "all", cook: "all", handy: new Set(), cuisine: "all", sort: "default", };
 
 /* ---------------- State ---------------- */
 function defaultState() {
@@ -122,7 +122,7 @@ function cookTime(r) { return r.total >= 120 ? `${r.active} min hands-on, ${Math
 const active = () => DATA.recipes.filter((r) => !S.removed.includes(r.id));
 const servingsWord = (n) => `${n} serving${n === 1 ? "" : "s"}`;
 function photoHTML(r, size = "thumb") {
-  const src = PHOTOS[r.id] || (size === "thumb" ? r.thumb : r.photo);
+  const src = PHOTOS[r.id] || (size === "thumb" ? r.thumb : size === "mid" && r.photo ? r.photo.replace("w=900", "w=520") : r.photo);
   const initial = esc(r.title.charAt(0));
   return `<div class="ph">${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='<span class=&quot;ph-fallback&quot;>${initial}</span>'">` : `<span class="ph-fallback">${initial}</span>`}</div>`;
 }
@@ -148,56 +148,47 @@ const currentTab = () => $("#view").dataset.tab || "recipes";
 const refreshCurrent = () => render(currentTab(), false);
 
 /* ---------------- Recipes ---------------- */
+const MEALS = [["breakfast", "Breakfast"], ["lunch", "Lunch"], ["snack", "Snack"], ["dinner", "Dinner"]];
+const FLAVORS = [["Tex-Mex", (r) => ["Tex-Mex", "Mexican", "Latin"].includes(r.cuisine)], ["Italian", (r) => r.cuisine === "Italian"], ["Mediterranean", (r) => ["Mediterranean", "Indian"].includes(r.cuisine)],
+  ["BBQ", (r) => r.cuisine === "BBQ" || /bbq|barbecue/i.test(r.title)], ["Asian", (r) => r.cuisine === "Asian"], ["Comfort food", (r) => r.cuisine === "Comfort" || r.tags.includes("Comfort")], ["American", (r) => r.cuisine === "American"]];
+const COOKS = [["30 min or less", (r) => r.total <= 30], ["Air fryer", (r) => r.equipment.includes("Air fryer")], ["Slow cooker", (r) => r.equipment.includes("Slow cooker") || r.tags.includes("Slow cooker")],
+  ["Sheet pan", (r) => r.tags.includes("Sheet pan")], ["One pot", (r) => r.tags.includes("One pot") || r.tags.includes("One pan")], ["Oven", (r) => r.equipment.includes("Oven")],
+  ["Freezer-friendly", (r) => r.freezer], ["No cooking", (r) => r.equipment.includes("No cook") || r.tags.includes("No cook")], ["Our own", (r) => !!r.custom]];
+const typeFns = { protein: Object.fromEntries(PROTEINS.map(([v]) => [v, (r) => r.protein === v])), flavor: Object.fromEntries(FLAVORS), cook: Object.fromEntries(COOKS) };
 function viewRecipes() {
-  const cuisines = [...new Set(DATA.recipes.map((r) => r.cuisine))].sort();
+  const inMeal = active().filter((r) => r.meal === ui.meal);
+  const row = (key, label, opts) => {
+    const shown = opts.filter(([v]) => inMeal.some(typeFns[key][v]));
+    if (!shown.length) return "";
+    return `<div class="type-row"><span class="type-label" id="tl-${key}">${label}</span><div class="scroller chips" role="group" aria-labelledby="tl-${key}">
+      ${shown.map(([v, l]) => `<button class="chip" data-type="${key}" data-value="${esc(v)}" aria-pressed="${ui[key] === v}">${key === "protein" ? `<i class="dot ${v}"></i>` : ""}${esc(key === "protein" ? l : v)}</button>`).join("")}</div></div>`;
+  };
   view().innerHTML = `
-    <form class="ask" id="askForm" role="search">
-      <label class="ask-label" for="q">What sounds good, ${esc(nameA())} &amp; ${esc(nameB())}?</label>
-      <div class="ask-row">
-        <input id="q" class="search ask-input" type="search" enterkeyhint="search" placeholder="Try: chicken tonight, or meal prep wraps with peppers" value="${esc(ui.q)}" autocomplete="off">
-        <button class="btn ask-go" type="submit">Find recipes</button>
-      </div>
-      <div class="chips ask-ideas" aria-label="Ideas">
-        ${["Chicken tonight", "Wraps for lunch", "Quick beef dinner", "Freezer breakfasts", "Soup", "Something with sweet potatoes", "Slow cooker", "Pasta night"].map((t) => `<button type="button" class="chip" data-idea="${esc(t)}">${esc(t)}</button>`).join("")}
-      </div>
-      <p class="ask-read" id="askRead" aria-live="polite"></p>
-    </form>
-    <button class="btn ghost add-own" type="button" data-addown>${ICON_PLUS}Add a recipe from TikTok, Instagram, or your own</button>
-    <details class="more-filters" ${ui.open ? "open" : ""}><summary>Browse with filters</summary>
-    <div class="filters">
-      <div class="fgroup"><span class="flabel" id="lMeal">Meal</span><div class="chips" role="group" aria-labelledby="lMeal">
-        ${[["all", "All"], ["breakfast", "Breakfast"], ["lunch", "Lunch"], ["dinner", "Dinner"]].map(([v, l]) => chip("meal", v, l)).join("")}
-      </div></div>
-      <div class="fgroup"><span class="flabel" id="lProt">Main protein (the card's color)</span><div class="chips" role="group" aria-labelledby="lProt">
-        ${chip("protein", "all", "Any")}${PROTEINS.map(([v, l]) => chip("protein", v, l, `<i class="dot ${v}"></i>`)).join("")}
-      </div></div>
-      <div class="fgroup"><span class="flabel" id="lHandy">Handy filters</span><div class="chips" role="group" aria-labelledby="lHandy">
-        ${HANDY.map(([v, l]) => `<button class="chip" data-handy="${esc(v)}" aria-pressed="${ui.handy.has(v)}">${esc(l)}</button>`).join("")}
-      </div></div>
-      <div class="frow">
-        <label>Cuisine<select id="cuisine" class="inline"><option value="all">Any cuisine</option>${cuisines.map((c) => `<option ${ui.cuisine === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
-        <label>Sort by<select id="sort" class="inline">
-          ${[["default", "Name"], ["rating", "Our ratings"], ["protein", "Most protein"], ["time", "Fastest"], ["cost", "Cheapest"]].map(([v, l]) => `<option value="${v}" ${ui.sort === v ? "selected" : ""}>${l}</option>`).join("")}
-        </select></label>
-      </div>
-    </div></details>
-    <p class="count" id="count"></p>
-    <ul class="recipe-list" id="list"></ul>`;
+    <div class="browse-head">
+      <label class="meal-pick"><span class="sr-only">Which meal</span>
+        <select id="mealSel">${MEALS.map(([v, l]) => `<option value="${v}" ${ui.meal === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </label>
+      <button class="btn small ghost" type="button" data-addown>${ICON_PLUS}Add your own</button>
+    </div>
+    <input id="q" class="search" type="search" enterkeyhint="search" placeholder="Search ${ui.meal === "snack" ? "snacks" : ui.meal + (ui.meal === "lunch" ? "es" : "s")}: chicken, wraps, sweet potato…" value="${esc(ui.q)}" autocomplete="off" aria-label="Search recipes">
+    ${row("protein", "Protein", PROTEINS)}
+    ${row("flavor", "Flavor", FLAVORS)}
+    ${row("cook", "How it's cooked", COOKS)}
+    <div class="count-row"><p class="count" id="count"></p>
+      <label class="sort"><span class="sr-only">Sort by</span><select id="sort">
+        ${[["default", "A to Z"], ["rating", "Our favorites"], ["protein", "Most protein"], ["time", "Fastest"], ["cost", "Cheapest"]].map(([v, l]) => `<option value="${v}" ${ui.sort === v ? "selected" : ""}>${l}</option>`).join("")}
+      </select></label></div>
+    <ul class="tile-grid" id="list"></ul>`;
+  $("#mealSel").addEventListener("change", (e) => { ui.meal = e.target.value; ui.protein = ui.flavor = ui.cook = "all"; try { localStorage.setItem("prepcounter:meal", ui.meal); } catch (x) {} viewRecipes(); });
   const q = $("#q");
   q.addEventListener("input", () => { ui.q = q.value; drawList(); });
-  $("#askForm").addEventListener("submit", (e) => { e.preventDefault(); ui.q = q.value; drawList(); q.blur(); $("#count").scrollIntoView({ behavior: "smooth", block: "start" }); });
-  view().querySelectorAll("[data-idea]").forEach((b) => b.addEventListener("click", () => { q.value = ui.q = b.dataset.idea; drawList(); $("#count").scrollIntoView({ behavior: "smooth", block: "start" }); }));
-  $(".more-filters").addEventListener("toggle", (e) => { ui.open = e.target.open; });
-  view().querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
-    ui[b.dataset.filter] = b.dataset.value;
-    b.parentElement.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  q.addEventListener("keydown", (e) => { if (e.key === "Enter") q.blur(); });
+  view().querySelectorAll("[data-type]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.type; ui[k] = ui[k] === b.dataset.value ? "all" : b.dataset.value;
+    b.parentElement.querySelectorAll("[data-type]").forEach((x) => x.setAttribute("aria-pressed", ui[k] === x.dataset.value));
     drawList();
   }));
-  view().querySelectorAll("[data-handy]").forEach((b) => b.addEventListener("click", () => {
-    const v = b.dataset.handy; ui.handy.has(v) ? ui.handy.delete(v) : ui.handy.add(v);
-    b.setAttribute("aria-pressed", ui.handy.has(v)); drawList();
-  }));
-  $("#cuisine").addEventListener("change", (e) => { ui.cuisine = e.target.value; drawList(); });
   $("#sort").addEventListener("change", (e) => { ui.sort = e.target.value; drawList(); });
   drawList();
 }
@@ -275,10 +266,8 @@ function readAsk(a) {
 function filtered() {
   const a = ui.q.trim() ? parseAsk(ui.q) : null;
   const base = active().filter((r) => {
-    if (ui.meal !== "all" && r.meal !== ui.meal) return false;
-    if (ui.protein !== "all" && r.protein !== ui.protein) return false;
-    if (ui.cuisine !== "all" && r.cuisine !== ui.cuisine) return false;
-    for (const h of ui.handy) if (!matchesHandy(r, h)) return false;
+    if (r.meal !== ui.meal) return false;
+    for (const k of ["protein", "flavor", "cook"]) if (ui[k] !== "all" && !typeFns[k][ui[k]](r)) return false;
     return true;
   });
   const sorters = {
@@ -292,7 +281,7 @@ function filtered() {
   if (!a) return base.sort(sorters[ui.sort] || sorters.default);
   ui.read = readAsk(a);
   // Meal and protein narrow the list when they're asked for; everything else ranks it.
-  let pool = base.filter((r) => (!a.meal || r.meal === a.meal) && (!a.protein || r.protein === a.protein));
+  let pool = base.filter((r) => !a.protein || r.protein === a.protein);
   if (!pool.length) pool = base.filter((r) => !a.protein || r.protein === a.protein);
   const asked = a.styles.length + a.words.length;
   const scored = pool.map((r) => ({ r, s: scoreAsk(r, a) }));
@@ -303,9 +292,10 @@ function filtered() {
 }
 function drawList() {
   const list = filtered();
-  $("#count").textContent = ui.q.trim() ? `${list.length} match${list.length === 1 ? "" : "es"}, best first` : `Showing ${list.length} recipe${list.length === 1 ? "" : "s"}`;
-  if ($("#askRead")) $("#askRead").textContent = ui.read || "";
-  $("#list").innerHTML = list.length ? list.map(cardHTML).join("") : `<li class="empty">Nothing matches those filters. Try turning one off or searching a single ingredient.</li>`;
+  const anyType = ["protein", "flavor", "cook"].some((k) => ui[k] !== "all");
+  $("#count").innerHTML = `${list.length} ${MEAL_LABEL[ui.meal].toLowerCase()} recipe${list.length === 1 ? "" : "s"}${ui.q.trim() ? ", best match first" : ""}${anyType || ui.q.trim() ? ` · <button class="linkish" id="clearF">Clear</button>` : ""}`;
+  $("#list").innerHTML = list.length ? list.map(cardHTML).join("") : `<li class="empty">Nothing matches. Try clearing a filter${ui.meal === "snack" ? ", or add your own snack" : ""}.</li>`;
+  const cf = $("#clearF"); if (cf) cf.addEventListener("click", () => { ui.protein = ui.flavor = ui.cook = "all"; ui.q = ""; viewRecipes(); });
   $("#list").querySelectorAll("[data-id]").forEach((li) => {
     li.addEventListener("click", () => openRecipe(li.dataset.id));
     li.addEventListener("keydown", (e) => { if (e.target === li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openRecipe(li.dataset.id); } });
@@ -313,23 +303,18 @@ function drawList() {
   $("#list").querySelectorAll("[data-quick]").forEach((b) => b.addEventListener("click", (e) => {
     e.stopPropagation();
     const r = R[b.dataset.quick], on = toggleWeek(r);
-    b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", `${on ? "Take off" : "Add to"} this week: ${r.title}`); b.innerHTML = on ? ICON_CHECK : ICON_PLUS;
+    b.setAttribute("aria-pressed", on); b.innerHTML = on ? `${ICON_CHECK}On my list` : "Make this";
   }));
 }
 function cardHTML(r) {
-  const rating = avgRating(r.id);
-  return `<li class="card ${r.protein}" data-id="${r.id}" tabindex="0" role="button" aria-label="${esc(r.title)}">
-    ${photoHTML(r)}
-    <div>
+  const rating = avgRating(r.id), on = onWeek(r.id);
+  return `<li class="tile ${r.protein}" data-id="${r.id}" tabindex="0" role="button" aria-label="${esc(r.title)}">
+    ${photoHTML(r, "mid")}
+    <div class="tile-body">
       <p class="c-title">${esc(r.title)}</p>
-      <div class="c-meta">
-        <span>${MEAL_LABEL[r.meal]}</span><span>${fmtTime(r.total)}</span><span>${esc(r.cuisine)}</span>
-        ${r.freezer ? "<span>Freezes</span>" : ""}${r.heat === "medium" ? "<span>Medium heat</span>" : ""}
-        ${rating ? `<span class="stars-inline" aria-label="Rated ${rating.toFixed(1)} of 5">${"★".repeat(Math.round(rating))}</span>` : ""}
-      </div>
-      <span class="c-protein">${r.perServing.p}g protein per serving</span>
+      <p class="tile-meta"><b>${r.perServing.p}g protein</b> a serving · ${fmtTime(r.total)}${rating ? ` · <span class="stars-inline" aria-label="Rated ${rating.toFixed(1)} of 5">${"★".repeat(Math.round(rating))}</span>` : ""}</p>
     </div>
-    <button class="quick" data-quick="${r.id}" aria-pressed="${onWeek(r.id)}" aria-label="${onWeek(r.id) ? "Take off" : "Add to"} this week: ${esc(r.title)}">${onWeek(r.id) ? ICON_CHECK : ICON_PLUS}</button>
+    <button class="make" data-quick="${r.id}" aria-pressed="${on}">${on ? `${ICON_CHECK}On my list` : "Make this"}</button>
   </li>`;
 }
 
@@ -369,7 +354,7 @@ function openRecipe(id) {
       <p class="d-blurb">${fillNames(r.blurb)}</p>
       <div class="facts">
         <span class="fact">${cookTime(r)}</span>
-        <span class="fact">Makes ${r.servings} servings: ${r.custom ? `about ${r.mealsEach} meal${r.mealsEach === 1 ? "" : "s"} each` : r.meal === "breakfast" ? "4 mornings each" : r.meal === "lunch" ? "2 lunches each" : "dinner tonight + lunch tomorrow"}</span>
+        <span class="fact">Makes ${r.servings} servings: ${r.custom ? `about ${r.mealsEach} meal${r.mealsEach === 1 ? "" : "s"} each` : r.meal === "snack" ? "4 snacks each" : r.meal === "breakfast" ? "4 mornings each" : r.meal === "lunch" ? "2 lunches each" : "dinner tonight + lunch tomorrow"}</span>
         <span class="fact">About $${Math.round(r.cost)} a batch</span>
         <span class="fact">${r.equipment.map(esc).join(", ")}</span>
         ${r.freezer ? `<span class="fact">Freezes well</span>` : ""}
@@ -400,7 +385,7 @@ function openRecipe(id) {
       <textarea id="note" placeholder="Notes for next time: more garlic, double the sauce…">${esc(S.notes[id] || "")}</textarea>
 
       <div class="btn-row">
-        <button class="btn${onWeek(id) ? " ghost" : ""}" id="addWeek">${onWeek(id) ? "Take off this week" : "Add to this week"}</button>
+        <button class="btn${onWeek(id) ? " ghost" : ""}" id="addWeek">${onWeek(id) ? "On my list (tap to remove)" : "Make this"}</button>
         <button class="btn ghost" id="shareR">Share recipe</button>
         <button class="btn ${removed ? "ghost" : "danger"}" id="removeR">${removed ? "Put back in rotation" : "Remove from rotation"}</button>
       </div>
@@ -430,7 +415,7 @@ function openRecipe(id) {
     save(); closeSheet(); refreshCurrent();
   });
   if (r.custom) bindCustomSheet(r);
-  $("#addWeek").addEventListener("click", (e) => { const on = toggleWeek(r); e.currentTarget.textContent = on ? "Take off this week" : "Add to this week"; e.currentTarget.classList.toggle("ghost", on); refreshCurrent(); });
+  $("#addWeek").addEventListener("click", (e) => { const on = toggleWeek(r); e.currentTarget.textContent = on ? "On my list (tap to remove)" : "Make this"; e.currentTarget.classList.toggle("ghost", on); refreshCurrent(); });
   $("#addPhoto").addEventListener("click", () => {
     const inp = $("#photoInput"); inp.value = "";
     inp.onchange = async () => {
@@ -466,10 +451,10 @@ function closeSheet(fixHash = true) {
   if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
 }
 /* ---------------- This week: a plain list of recipes, no days attached ---------------- */
-const MEALS_PER = { breakfast: 4, lunch: 2, dinner: 2 }; // meals each person gets from one batch
-const MEAL_PLURAL = { breakfast: "Breakfasts", lunch: "Lunches", dinner: "Dinners" };
-const MEAL_SUB = { breakfast: "Each batch covers 4 mornings for both of you.", lunch: "Each batch covers 2 lunches each.", dinner: "Each one is dinner plus a leftover lunch the next day." };
-const FULL_WEEK = { dinner: 5, breakfast: 2, lunch: 1 };
+const MEALS_PER = { breakfast: 4, lunch: 2, snack: 4, dinner: 2 }; // meals each person gets from one batch
+const MEAL_PLURAL = { breakfast: "Breakfasts", lunch: "Lunches", snack: "Snacks", dinner: "Dinners" };
+const MEAL_SUB = { breakfast: "Each batch covers 4 mornings for both of you.", lunch: "Each batch covers 2 lunches each.", snack: "Each batch is 4 snacks each.", dinner: "Each one is dinner plus a leftover lunch the next day." };
+const FULL_WEEK = { dinner: 5, breakfast: 2, lunch: 1, snack: 1 };
 function emptyPlan() { return { created: new Date().toISOString(), ids: [], done: [], mult: {} }; }
 const mult = (id) => (S.plan && S.plan.mult && S.plan.mult[id]) || 1;
 const mealsOf = (r) => (r.mealsEach ?? MEALS_PER[r.meal]) * mult(r.id); // meals each person gets from this week's batch(es)
@@ -479,9 +464,9 @@ const isDone = (id) => !!S.plan && S.plan.done.includes(id);
 function updateBadge() { const b = $("#weekCount"); if (!b) return; const n = lineup().length; b.hidden = !n; b.textContent = n; }
 function addToWeek(r, quiet = false) {
   if (!S.plan) S.plan = emptyPlan();
-  if (onWeek(r.id)) { if (!quiet) toast("Already on this week"); return false; }
+  if (onWeek(r.id)) { if (!quiet) toast("Already on My list"); return false; }
   S.plan.ids.push(r.id); save(); updateBadge();
-  if (!quiet) toast(`Added to this week`);
+  if (!quiet) toast(`Added to My list`);
   return true;
 }
 function removeFromWeek(id) {
@@ -489,7 +474,7 @@ function removeFromWeek(id) {
   S.plan.ids = S.plan.ids.filter((x) => x !== id); S.plan.done = S.plan.done.filter((x) => x !== id); delete S.plan.mult[id];
   save(); updateBadge();
 }
-function toggleWeek(r) { if (onWeek(r.id)) { removeFromWeek(r.id); toast("Taken off this week"); return false; } return addToWeek(r); }
+function toggleWeek(r) { if (onWeek(r.id)) { removeFromWeek(r.id); toast("Taken off My list"); return false; } return addToWeek(r); }
 
 /* Suggestions lean toward top-rated recipes and meat already in the freezer, and away from recent repeats. */
 function meatNeeds(r) { const out = {}; r.ingredients.forEach((i) => { const g = DATA.ingredients[i.k].stock; if (g) out[g] = (out[g] || 0) + i.q; }); return out; }
@@ -522,7 +507,7 @@ function suggest(meal, exclude = []) {
 function fillWeek() {
   if (!S.plan) S.plan = emptyPlan();
   let added = 0;
-  for (const meal of ["dinner", "breakfast", "lunch"]) {
+  for (const meal of ["dinner", "breakfast", "lunch", "snack"]) {
     while (lineup().filter((r) => r.meal === meal).length < FULL_WEEK[meal]) {
       const r = suggest(meal); if (!r) break;
       S.plan.ids.push(r.id); added++;
@@ -538,12 +523,13 @@ function swapOut(id) {
 
 function weekSummary() {
   const L = lineup(), of = (m) => L.filter((r) => r.meal === m);
-  const b = of("breakfast"), mains = [...of("lunch"), ...of("dinner")];
+  const b = of("breakfast"), mains = [...of("lunch"), ...of("dinner")], sn = of("snack");
   const avgMeal = (rs, w, k) => { const n = rs.reduce((a, r) => a + mealsOf(r), 0); return n ? rs.reduce((a, r) => a + r["macros" + w][k] * mealsOf(r), 0) / n : 0; };
-  const day = (w, k) => Math.round(avgMeal(b, w, k) + 2 * avgMeal(mains, w, k));
+  const day = (w, k) => Math.round(avgMeal(b, w, k) + 2 * avgMeal(mains, w, k) + avgMeal(sn, w, k));
   return {
     mornings: b.reduce((a, r) => a + mealsOf(r), 0),
     mains: mains.reduce((a, r) => a + mealsOf(r), 0),
+    snacks: sn.reduce((a, r) => a + mealsOf(r), 0),
     A: { p: day("A", "p"), kcal: day("A", "kcal") }, B: { p: day("B", "p"), kcal: day("B", "kcal") },
     complete: b.length && mains.length,
   };
@@ -581,42 +567,42 @@ function viewWeek() {
   const L = lineup();
   if (!L.length) {
     view().innerHTML = `
-      <h1 class="hello">This week</h1>
-      <p class="lede">Add whatever you want to make this week. There are no days to fill in, so cook them in any order. The shopping list builds itself from what's here.</p>
+      <h1 class="hello">My list</h1>
+      <p class="lede">Nothing here yet. Browse recipes and tap <b>Make this</b> on anything you want to cook. There are no days to fill in, and the shopping list builds itself from what's here.</p>
       ${fridgeHTML()}
       <div class="btn-row"><button class="btn" id="fill">Suggest a week for me</button><a class="btn ghost" href="#recipes">Browse recipes</a></div>
       <p class="lede small">Suggestions lean toward your top-rated recipes and the meat already in your freezer, and skip what you made the last two weeks. You can remove or swap anything after.</p>
-      ${["breakfast", "lunch", "dinner"].map((m) => `<div class="btn-row"><button class="btn small ghost" data-pickmeal="${m}">${ICON_PLUS}Pick ${m === "breakfast" ? "a breakfast" : "a " + m}</button></div>`).join("")}`;
+      <div class="btn-row">${MEALS.map(([m, l]) => `<button class="btn small ghost" data-browse="${m}">${ICON_PLUS}${l}</button>`).join("")}</div>`;
     $("#fill").addEventListener("click", () => { fillWeek(); viewWeek(); toast("Here's a starting point"); });
     bindFridge(viewWeek);
-    view().querySelectorAll("[data-pickmeal]").forEach((b) => b.addEventListener("click", () => openPicker(b.dataset.pickmeal)));
+    bindBrowse();
     return;
   }
   const W = weekSummary(), gapA = S.settings.targetA - W.A.p, gapB = S.settings.targetB - W.B.p;
   const doneN = L.filter((r) => isDone(r.id)).length;
   view().innerHTML = `
-    <h1 class="hello">This week</h1>
+    <h1 class="hello">My list</h1>
     <p class="lede">${L.length} recipe${L.length === 1 ? "" : "s"}${doneN ? `, ${doneN} made so far` : ""}. Cook them in any order.</p>
     ${fridgeHTML()}
 
     <section class="panel">
       <h4>How far this gets you</h4>
       <p class="sub">Meals covered for each of you, out of a full week</p>
-      <div class="meter">${coverRow("Breakfasts", W.mornings, 7)}${coverRow("Lunches and dinners", W.mains, 14)}</div>
+      <div class="meter">${coverRow("Breakfasts", W.mornings, 7)}${coverRow("Lunches and dinners", W.mains, 14)}${coverRow("Snacks", W.snacks, 7)}</div>
       ${W.complete ? `<h4 style="margin-top:16px">A typical day of these</h4>
-      <p class="sub">One breakfast plus two lunch-or-dinner meals from this list</p>
+      <p class="sub">One breakfast plus two lunch-or-dinner meals${W.snacks ? " and a snack" : ""} from your list</p>
       <div class="meter">${meterRow(nameA(), W.A.p, S.settings.targetA, W.A.kcal)}${meterRow(nameB(), W.B.p, S.settings.targetB, W.B.kcal)}</div>
       ${gapA > 5 || gapB > 5 ? `<p class="small" style="margin:12px 0 0">${[gapA > 5 ? `${esc(nameA())} is about ${gapA}g short` : "", gapB > 5 ? `${esc(nameB())} is about ${gapB}g short` : ""].filter(Boolean).join(", and ")}. A Greek yogurt with a scoop of whey (about 40g) or a cup of cottage cheese (about 25g) closes it.</p>` : ""}` : ""}
     </section>
 
-    ${["breakfast", "lunch", "dinner"].map((m) => {
+    ${["breakfast", "lunch", "snack", "dinner"].map((m) => {
       const rs = L.filter((r) => r.meal === m);
       return `<section class="panel">
         <h4>${MEAL_PLURAL[m]}${rs.length ? ` <span class="h-count">${rs.length}</span>` : ""}</h4>
         <p class="sub">${MEAL_SUB[m]}</p>
         ${rs.map(weekRow).join("")}
         <div class="add-row">
-          <button class="tool" data-pickmeal="${m}">${ICON_PLUS}Pick ${m === "breakfast" ? "a breakfast" : "a " + m}</button>
+          <button class="tool" data-browse="${m}">${ICON_PLUS}Browse ${MEAL_PLURAL[m].toLowerCase()}</button>
           <button class="tool" data-suggest="${m}">${ICON_SWAP}Suggest one</button>
         </div>
       </section>`;
@@ -626,16 +612,16 @@ function viewWeek() {
       <button class="btn" id="fill">Fill out the week</button>
       <button class="btn ghost" id="cooked">Wrap up the week</button>
     </div>
-    <p class="lede small">"Fill out the week" tops up to about ${FULL_WEEK.dinner} dinners, ${FULL_WEEK.breakfast} breakfasts and ${FULL_WEEK.lunch} lunch without touching what's already here. "Wrap up" clears the list, takes the meat you used off the freezer count, and keeps these out of the next two weeks' suggestions.</p>`;
+    <p class="lede small">"Fill out the week" tops up to about ${FULL_WEEK.dinner} dinners, ${FULL_WEEK.breakfast} breakfasts, ${FULL_WEEK.lunch} lunch and ${FULL_WEEK.snack} snack without touching what's already here. "Wrap up" clears the list, takes the meat you used off the freezer count, and keeps these out of the next two weeks' suggestions.</p>`;
   $("#fill").addEventListener("click", () => { const n = fillWeek(); viewWeek(); toast(n ? `Added ${n} recipe${n === 1 ? "" : "s"}` : "The week already looks full"); });
   $("#cooked").addEventListener("click", cookedThisWeek);
   view().querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => openRecipe(el.dataset.open)));
-  view().querySelectorAll("[data-pickmeal]").forEach((b) => b.addEventListener("click", () => openPicker(b.dataset.pickmeal)));
+  bindBrowse();
   view().querySelectorAll("[data-suggest]").forEach((b) => b.addEventListener("click", () => { const r = suggest(b.dataset.suggest); if (!r) return toast("You've added every one"); addToWeek(r, true); viewWeek(); toast(`Added ${r.title}`); }));
   view().querySelectorAll("[data-swap]").forEach((b) => b.addEventListener("click", () => { swapOut(b.dataset.swap); viewWeek(); }));
   view().querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => {
     const id = b.dataset.remove; removeFromWeek(id); viewWeek();
-    toast("Taken off this week");
+    toast("Taken off My list");
   }));
   view().querySelectorAll("[data-mult]").forEach((b) => b.addEventListener("click", () => {
     const id = b.dataset.mult; if (mult(id) === 2) delete S.plan.mult[id]; else S.plan.mult[id] = 2;
@@ -647,6 +633,9 @@ function viewWeek() {
     if (isDone(id)) fridgeAdd(R[id], mult(id)); else fridgeUndo(id);
     save(); viewWeek(); toast(isDone(id) ? "Nice. It's off the shopping list now." : "Back on the shopping list");
   }));
+}
+function bindBrowse() {
+  view().querySelectorAll("[data-browse]").forEach((b) => b.addEventListener("click", () => { ui.meal = b.dataset.browse; ui.protein = ui.flavor = ui.cook = "all"; ui.q = ""; location.hash = "#recipes"; }));
 }
 /* Picker: add or remove several recipes of one meal without leaving the sheet */
 function openPicker(meal) {
@@ -818,7 +807,7 @@ function dealsHTML() {
   }).join("")}</ul></details>`;
 }
 function viewList() {
-  if (!lineup().length) { view().innerHTML = `<h1 class="hello">Shopping list</h1><p class="lede">Your list builds itself from the recipes in This week. Add a few first.</p><div class="btn-row"><a class="btn" href="#week">Go to This week</a><a class="btn ghost" href="#recipes">Browse recipes</a></div>`; return; }
+  if (!lineup().length) { view().innerHTML = `<h1 class="hello">Shopping list</h1><p class="lede">Your list builds itself from the recipes you tap <b>Make this</b> on.</p><div class="btn-row"><a class="btn" href="#recipes">Browse recipes</a></div>`; return; }
   const L = buildList(), left = shopRecipes().length, madeN = lineup().length - left;
   const cost = L.buy.reduce((a, it) => a + itemCost(it), 0);
   const byAisle = {}; L.buy.forEach((it) => (byAisle[DATA.ingredients[it.k].aisle] ||= []).push(it));
